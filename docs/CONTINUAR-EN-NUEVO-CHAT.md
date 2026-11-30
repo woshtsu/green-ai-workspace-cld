@@ -1,6 +1,9 @@
 # Continuar en un chat nuevo (resumen al 2026-11-26)
 
-## EMPEZAR AQUÍ (26/11/2026)
+## EMPEZAR AQUÍ (30/11/2026)
+- Nuevo: póster con capturas de PMV1–3 (eab1c1a) y **plan de acción ICACIT** en `entregables/semana15/reporte-icacit-2026-11-30.md` §4 (acciones 1–8 de agente en el texto del informe; 9–14 del equipo). El informe .md sigue en `9e2d172`.
+
+### Antes (26/11/2026)
 - Rama **`test`**, publicada en `origin/test` (push autorizado el 26/11). `main` sin tocar: no abrir PR ni fusionar sin autorización.
 - Lista de trabajo con casillas: **[CHECKLIST-OBSERVACIONES-2026-11-26.md](CHECKLIST-OBSERVACIONES-2026-11-26.md)** (seguirla en orden; primero el dataset, y la imagen del MVP en el póster que pidió el docente).
 - Hecho: informe U-IV `.md` corregido, wireframes, factores ponderados, póster según plantilla y sílabo, reporte ICACIT reevaluado (`entregables/semana15/reporte-icacit.md`). Sin reexportar Word/PDF del informe.

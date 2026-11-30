@@ -42,7 +42,7 @@ Fuentes: observaciones del docente, [reporte ICACIT](../entregables/semana15/rep
 - [ ] Frases «planificado» / «olas 2 y 3» que contradicen lo ya hecho (junto con la tarea 31).
 
 ## 2. Póster
-- [ ] **21. NUEVO (docente, 26/11):** agregar una imagen del MVP, la más representativa, o una por cada MVP si cabe de forma adecuada (propuesta: una por PMV usando capturas reales o los wireframes de `entregables/semana15/wireframes/`; confirmar con el usuario cuál). Fuente `entregables/semana15/poster/poster-green-ai.html`; exportar con `bash herramientas_IA/exportacion/render_poster.sh` y verificar 1 página sin solapes. Luego actualizar la imagen en el informe (usa el mismo PNG).
+- [x] **21. HECHO 30/11 (commit eab1c1a):** agregar una imagen del MVP, la más representativa, o una por cada MVP si cabe de forma adecuada (propuesta: una por PMV usando capturas reales o los wireframes de `entregables/semana15/wireframes/`; confirmar con el usuario cuál). Fuente `entregables/semana15/poster/poster-green-ai.html`; exportar con `bash herramientas_IA/exportacion/render_poster.sh` y verificar 1 página sin solapes. Luego actualizar la imagen en el informe (usa el mismo PNG).
 - [ ] **22.** Incorporar lo que diga la revisión del póster del 26/11.
 - [ ] **23.** Confirmar nombres abreviados (Porras R., Huamán L., Barrera G., Quintana J.), logo del proyecto (hecho desde el favicon), escanear el QR, permisos del Drive, imprimir prueba (referencias bajo 18 pt) y decidir si falta un libro técnico en referencias.
 - [ ] **24.** Revisar que el póster no contradiga las correcciones 1–3 (dataset: la Tabla de la Unidad I habla de 100 000 registros y «80 640 muestras» en la PoC).
