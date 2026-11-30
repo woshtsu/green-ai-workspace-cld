@@ -281,21 +281,22 @@ tr:nth-child(even) td{background:var(--claro)}
 <div class="fig">Las magnitudes <b>no son comparables directamente</b>: difieren datos y entornos.</div>
 <div class="bloque">
 <h3>b) Cómo continuar el proyecto</h3>
-<ul>
-<li><b>Seguridad:</b> endurecer RLS y validar con sesión real.</li>
-<li><b>Datos reales:</b> evaluar con Bitbrains o telemetría autorizada; mejorar picos.</li>
-<li><b>Energía:</b> medir con SNMP/IPMI antes de afirmar ahorros.</li>
-<li><b>Ideas fuerza:</b> la persona decide · origen de datos declarado · medir antes de prometer.</li>
+<ul style="display:grid;grid-template-columns:1fr 1fr;column-gap:34px">
+<li><b>1. Seguridad:</b> RLS y sesión real.</li>
+<li><b>2. Usuarios:</b> pruebas con usuarios y acta.</li>
+<li><b>3. Datos reales:</b> Bitbrains o telemetría.</li>
+<li><b>4. Energía:</b> medir con SNMP/IPMI.</li>
 </ul>
+<div class="fig" style="margin-top:2px"><b>Ideas fuerza:</b> la persona decide · origen de datos declarado · medir antes de prometer.</div>
 </div>
-<div style="margin-top:2px">
-<h3>c) Ruta de continuidad</h3>
-<svg viewBox="0 0 1290 138" style="width:94%" role="img" aria-label="Ruta de continuidad en cinco pasos">
-<g><path d="M0 4H232L268 69L232 134H0L36 69Z" fill="#162a78"/><path d="M255 4H487L523 69L487 134H255L291 69Z" fill="#1f3a9e"/><path d="M510 4H742L778 69L742 134H510L546 69Z" fill="#2a4fc9"/><path d="M765 4H997L1033 69L997 134H765L801 69Z" fill="#3f6ae8"/><path d="M1020 4H1252L1288 69L1252 134H1020L1056 69Z" fill="#5a82f0"/></g>
-<g fill="#fff" text-anchor="middle" font-size="25"><g font-weight="700" font-size="27"><text x="134" y="55">1. Seguridad</text><text x="389" y="55">2. Usuarios</text><text x="644" y="55">3. Datos reales</text><text x="899" y="55">4. Energía</text><text x="1154" y="55">5. Ampliar</text></g>
-<g fill="#fff"><text x="134" y="94">RLS y sesión</text><text x="389" y="94">pruebas y acta</text><text x="644" y="94">y picos</text><text x="899" y="94">medición física</text><text x="1154" y="94">clima y CO2e</text></g></g>
-</svg>
-<div class="fig">Fig. 6. Orden propuesto de trabajo futuro (no implementado).</div>
+<div style="margin-top:4px">
+<h3>c) Green AI en funcionamiento: un resultado por PMV</h3>
+<div style="display:flex;gap:16px;align-items:flex-start">
+<figure style="margin:0;flex:none"><img src="img/pmv1-centro-operacion.png" alt="Captura real del centro de operación de Green AI con métricas de CPU de 50 servidores simulados" style="height:212px;width:auto;border-radius:10px;border:3px solid var(--azul)"></figure>
+<figure style="margin:0;flex:none"><img src="img/pmv2-prediccion-cpu.png" alt="Captura real de la predicción de CPU a 15 minutos con Random Forest" style="height:212px;width:auto;border-radius:10px;border:3px solid var(--azul)"></figure>
+<figure style="margin:0;flex:none"><img src="img/pmv3-recomendacion.png" alt="Captura real de la recomendación con restricciones para revisión humana" style="height:212px;width:auto;border-radius:10px;border:3px solid var(--azul)"></figure>
+</div>
+<div class="fig">Fig. 6. Capturas reales del sistema desplegado, con datos simulados: <b>PMV1</b> telemetría de 50 servidores · <b>PMV2</b> CPU estimada a 15 min · <b>PMV3</b> recomendación bajo decisión humana.</div>
 </div>
 </section>
 

@@ -488,3 +488,8 @@ Guion del video adaptado a grabación por partes (2026-11-08): sección 0.5 (qui
 - Usuario confirmó que el dataset de 14 días **no existe**; la corrección del informe queda como tarea 1 de `docs/CHECKLIST-OBSERVACIONES-2026-11-26.md` (no aplicada).
 - Docente pide una imagen del MVP en el póster (una representativa o una por PMV): anotada como tarea 21, sin implementar.
 - Añadidos: checklist, copias de las auditorías en `docs/evidencias/auditoria-20261126/` y `herramientas_IA/exportacion/render_poster.sh` (portable; probado, código 0). Push a `origin/test` autorizado por el usuario.
+
+## 30/11/2026 — Póster: imágenes por PMV (observación del docente)
+- `git pull` trajo el póster rehecho en el laboratorio (4b07e5d, 9e2d172, e2485a3). Observación del docente: «coloca una imagen, la más representativa del core del proyecto, o 3 de los PMV».
+- Discusión c): la flecha «Ruta de continuidad» se sustituyó por 3 capturas reales recortadas (no wireframes): PMV1 `captura-S40-f01-metricas` (centro de operación, 50 servidores), PMV2 `captura-S48b-u08-paso2-prediccion` (CPU a 15 min, Random Forest), PMV3 `captura-S48c-u08-paso3-recomendacion` (recomendación bajo decisión humana) → `entregables/semana15/poster/img/pmv{1,2,3}-*.png`. El orden de continuidad (1–4) pasó a b), en dos columnas.
+- Exportado con `render_poster.sh`: PDF de 1 página y PNG 2384x3370. El primer intento se desbordaba (capturas y referencia [6] cortadas); se corrigió compactando b) y llevando las etiquetas de los PMV al pie de la Fig. 6. Revisado el PNG.
