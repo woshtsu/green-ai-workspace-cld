@@ -107,7 +107,7 @@ Tabla 0. Control de cambios respecto de la revisión de la semana 15
 | 13 | Repasar las competencias | El informe sigue los atributos ICACIT del sílabo; se espera confirmación del docente sobre las «6 competencias» | Pendiente de confirmación |
 | 14 | Imagen del póster en el informe | Póster insertado como figura | Resuelto (Anexo H, Figura H.1) |
 | 15 | Cómo se miden los falsos positivos | Método explícito: hallazgos contrastados con el código, 7 verdaderos y 1 falso de 8 (12,5 %); para el modelo, umbral de 80 % y matriz de confusión como trabajo futuro | Resuelto (§V.2) |
-| 16 | Dataset del benchmark (revisión ICACIT del 30/11) | Se corrigió a 864 registros simulados de un nodo cada 5 min (01–03/09/2026), verificados contra `sample_dataset.json` | Resuelto (§VIII.1, Tabla 29 y §X.1) |
+| 16 | Coherencia del dataset del benchmark | Se corrigió a 864 registros simulados de un nodo cada 5 min (01–03/09/2026), verificados contra `sample_dataset.json` | Resuelto (§VIII.1, Tabla 29 y §X.1) |
 
 ---
 
@@ -1314,7 +1314,7 @@ Tabla 8.45. Evaluación ponderada del agente de IA delegado
 | Usabilidad | 10 % | 4 | 4 | 3 |
 | **Puntaje ponderado (sobre 5,00)** | **100 %** | **4,30** | **3,90** | **2,85** |
 
-**Justificación.** Se usa con la cuota del plan y sin créditos de pago. Presentó respuestas vacías con estado `SUCCESS`. Gemini CLI quedó descartada porque, según la verificación del 06/11/2026 (`docs/TOOLS_EVALUATION.md`), ya no atendía la cuenta disponible. Antigravity CLI obtiene 4,30, frente a 3,90 de Codex CLI, la siguiente alternativa. Al menos una alternativa la supera en: seguridad.
+**Justificación.** Se usa con la cuota del plan y sin créditos de pago. Presentó respuestas vacías con estado `SUCCESS`. Gemini CLI quedó descartada porque, según la verificación del 06/11/2026, ya no atendía la cuenta disponible. Antigravity CLI obtiene 4,30, frente a 3,90 de Codex CLI, la siguiente alternativa. Al menos una alternativa la supera en: seguridad.
 
 Tabla 8.46. Evaluación ponderada de la herramienta de indexación de código
 
@@ -1412,7 +1412,7 @@ Tabla 8.51. Evaluación ponderada de la inspección de peticiones HTTP
 
 ## 2. Reconocimiento de limitaciones y evaluación de asistentes de IA
 
-En estricto cumplimiento del atributo de competencia sobre reconocimiento de limitaciones tecnológicas y conforme a la evaluación documentada en `docs/TOOLS_EVALUATION.md`, se sistematizan las restricciones críticas de las herramientas utilizadas:
+En estricto cumplimiento del atributo de competencia sobre reconocimiento de limitaciones tecnológicas y conforme a la evaluación documentada de las herramientas, se sistematizan las restricciones críticas de las herramientas utilizadas:
 
 1. **Huella de recursos en lenguajes de servidor:** La pasarela original en Spring Cloud Gateway demanda 520 MB en imagen Docker y ~283 MiB de RAM en reposo. Para mitigar esta restricción en entornos con recursos limitados (planes gratuitos en la nube con techos de 512 MB), se desarrolló la pasarela alternativa en Go 1.25 (`software/gateway-go`), logrando una imagen de 16,2 MB y un consumo en reposo de ~10 MiB, con 32 pruebas al 15/11/2026, con cero discrepancias funcionales en 39 pruebas diferenciales.
 2. **Optimización de imágenes analíticas:** La imagen de Prediction demandaba inicialmente 2,85 GB debido a dependencias superfluas de experimentación (Jupyter, MLflow, Matplotlib). Mediante construcción multi-etapa y segmentación de dependencias de servicio, la imagen se redujo a 510 MB y 122 MiB de RAM en reposo, manteniendo el 100 % de las pruebas operativas (100 pruebas).
@@ -1424,7 +1424,7 @@ En estricto cumplimiento del atributo de competencia sobre reconocimiento de lim
 *Figura 1.c. Memoria en reposo de cada contenedor medida con `docker stats` (stack local, 15/11/2026).*
 3. **Uso de asistentes de inteligencia artificial en el desarrollo:** Se incorporó Claude Code y Antigravity CLI (con modelo Gemini Flash y Claude Sonnet) para acelerar la navegación de código e indexación de relaciones mediante Graphify. Sin embargo, su operación experimental evidenció limitaciones determinantes:
    - En auditorías automáticas de seguridad sobre el Gateway Go, 1 de cada 8 hallazgos emitidos por el agente resultó ser un falso positivo (análisis de cabeceras de proxy).
-   - **Cómo se midió ese falso positivo.** La medición proviene de la ejecución 03 registrada en `docs/TOOLS_EVALUATION.md`: una revisión de seguridad de solo lectura de `software/gateway-go` hecha por Antigravity CLI (384 s, estado `SUCCESS`, sin acciones denegadas).
+   - **Cómo se midió ese falso positivo.** La medición proviene de la ejecución 03 registrada en la evaluación de herramientas del proyecto: una revisión de seguridad de solo lectura de `software/gateway-go` hecha por Antigravity CLI (384 s, estado `SUCCESS`, sin acciones denegadas).
      - **Procedimiento:** el agente emitió 8 hallazgos, cada uno con archivo y línea. Cada hallazgo se contrastó contra el código fuente y, cuando era posible, se reprodujo con una prueba automatizada.
      - **Clasificación:** cada hallazgo se clasificó como **verdadero positivo** si el defecto existía y se reproducía, o como **falso positivo** si el código ya lo impedía.
      - **Resultado:** 7 verdaderos positivos (3 sobre la recarga de claves JWKS; el más grave, un reintento por petición tras un fallo), todos corregidos con su prueba, y 1 falso positivo, la supuesta suplantación mediante la cabecera `X-Forwarded-For`.
@@ -1837,7 +1837,7 @@ Los diagramas de 13 entidades (proyectos, clústeres, nodos, cargas, modelos, ex
 
 ### Procedimientos almacenados y funciones en base de datos
 
-En atención a las observaciones docentes respecto a la evidencia de lógica de base de datos (indicador 11 de la lista de cotejo), el sistema implementa en Supabase una función PL/pgSQL con privilegios de seguridad elevados (`SECURITY DEFINER`) denominada `public.handle_new_auth_user()`, activada automáticamente mediante un disparador (*trigger*) sobre la tabla `auth.users` (`software/frontend/supabase-auth-setup.sql`). 
+El sistema implementa en Supabase una función PL/pgSQL con privilegios de seguridad elevados (`SECURITY DEFINER`) denominada `public.handle_new_auth_user()`, activada automáticamente mediante un disparador (*trigger*) sobre la tabla `auth.users` (`software/frontend/supabase-auth-setup.sql`). 
 
 Esta función sincroniza de manera segura la creación de cuentas de usuario en el subsistema de autenticación con la tabla relacional `public.user_profiles`, asignando por defecto el rol de `OPERATOR` y configurando las políticas de aislamiento RLS (*Row Level Security*) correspondientes.
 
@@ -1902,7 +1902,7 @@ La solución se organiza en servicios independientes que aplican arquitectura he
 ![Vista de paquetes UML](../informe-corregido/evidencias/p033-img009.png)  
 *Figura 14. Vista de paquetes UML conceptual inicial (incluye componentes previstos).*
 
-> **Nota aclaratoria sobre la Figura 14:** El diagrama inicial representaba la visión conceptual preliminar con un bus de eventos en RabbitMQ y orquestación externa. La arquitectura implementada en PMV1 y PMV2 opera de forma síncrona mediante APIs REST bajo el API Gateway, integrando la política de recomendación dentro del Prediction Service sin requerir RabbitMQ.
+> **Sobre la Figura 14:** El diagrama inicial representaba la visión conceptual preliminar con un bus de eventos en RabbitMQ y orquestación externa. La arquitectura implementada en PMV1 y PMV2 opera de forma síncrona mediante APIs REST bajo el API Gateway, integrando la política de recomendación dentro del Prediction Service sin requerir RabbitMQ.
 
 ![Vista de componentes actualizada](../informe-corregido/evidencias/componentes-green-ai.png)
 
@@ -1941,7 +1941,7 @@ La solución se despliega en dos modalidades verificadas:
 ![Vista de despliegue UML](../informe-corregido/evidencias/p034-img010.png)  
 *Figura 16. Vista de despliegue UML conceptual inicial (incluye orquestación prevista en Kubernetes).*
 
-> **Nota aclaratoria sobre la Figura 16:** El diagrama original mostraba la planificación tentativa con despliegue en clúster Kubernetes. En la implementación real, la solución opera de forma verificada sobre Docker Compose en local y servicios web en Render y GitHub Pages. Kubernetes queda considerado exclusivamente como trabajo futuro para escalamiento a gran escala.
+> **Sobre la Figura 16:** El diagrama original mostraba la planificación tentativa con despliegue en clúster Kubernetes. En la implementación real, la solución opera de forma verificada sobre Docker Compose en local y servicios web en Render y GitHub Pages. Kubernetes queda considerado exclusivamente como trabajo futuro para escalamiento a gran escala.
 
 ![Vista de despliegue actualizada](../informe-corregido/evidencias/despliegue-green-ai.png)
 
@@ -2075,7 +2075,7 @@ Para garantizar la calidad técnica y la gobernanza del producto en cada increme
 
 #### VII.3.1. Estructura de Desglose del Trabajo (EDT / WBS)
 
-La Estructura de Desglose del Trabajo se reorganizó formalmente en atención a las observaciones de la auditoría docente, estructurándose en dos ramas maestras de primer nivel: **Gestión del Proyecto** e **Ingeniería de la Solución**. Se retiraron del alcance paquetes técnicos no ejecutados (como clúster Kubernetes K3s/Minikube, pruebas con Locust, orquestación con RabbitMQ o servidores SonarQube dedicados), manteniéndose únicamente los componentes reales y verificables.
+La Estructura de Desglose del Trabajo se organiza en dos ramas maestras de primer nivel: **Gestión del Proyecto** e **Ingeniería de la Solución**. Se retiraron del alcance paquetes técnicos no ejecutados (como clúster Kubernetes K3s/Minikube, pruebas con Locust, orquestación con RabbitMQ o servidores SonarQube dedicados), manteniéndose únicamente los componentes reales y verificables.
 
 ![Figura. EDT del proyecto Green AI](../informe-corregido/evidencias/edt-green-ai.png)
 
@@ -2277,7 +2277,7 @@ Tabla 24. Hitos de cierre y criterios de transición entre PMVs
 
 #### VII.6.1. Reestructuración, Saneamiento y Flujo Unificado bajo Lista de Cotejo S10
 
-En atención directa a las observaciones de la auditoría docente de la Semana 10, el equipo ejecutó un proceso integral de depuración, saneamiento y reorganización del tablero ágil, trasladándolo formalmente al **espacio oficial asignado (workspace UC)** y adecuando su estructura a las **11 listas normadas por la lista de cotejo S10**:
+El tablero ágil se gestiona en el **espacio oficial asignado (workspace UC)** y su estructura se ajusta a las **11 listas normadas por la lista de cotejo S10**:
 
 1. **Product Backlog:** contiene las Historias de Usuario priorizadas de todo el proyecto (HU-01 a HU-20), catalogadas por épicas y asociadas a sus respectivos PMV.
 2. **Sprint Backlog:** alberga las historias y tareas técnicas comprometidas para el sprint en curso.
@@ -2359,7 +2359,7 @@ Figura VII.6.9. Tarjeta PMV2-HU-04 en Done con responsable, vencimiento cumplido
 
 ### VII.7. Gestión de Cambios Técnicos (Noviembre de 2026)
 
-Conforme a las directrices del PMBOK sobre el Control Integrado de Cambios, todo ajuste sobre la arquitectura, la infraestructura o el alcance del proyecto se gestiona mediante acciones preventivas o correctivas documentadas en un registro formal de cambios (Change Log). Durante el mes de noviembre de 2026, el equipo de ingeniería implementó una reestructuración técnica orientada a subsanar observaciones docentes, optimizar el uso de recursos computacionales y consolidar la reproducibilidad experimental:
+Conforme a las directrices del PMBOK sobre el Control Integrado de Cambios, todo ajuste sobre la arquitectura, la infraestructura o el alcance del proyecto se gestiona mediante acciones preventivas o correctivas documentadas en un registro formal de cambios (Change Log). Durante el mes de noviembre de 2026, el equipo de ingeniería implementó una reestructuración técnica orientada a optimizar el uso de recursos computacionales y consolidar la reproducibilidad experimental:
 
 Tabla 25. Registro de control de cambios técnicos
 
@@ -2369,10 +2369,10 @@ Tabla 25. Registro de control de cambios técnicos
 |CHG-02|06/11/2026|Migración integral a monorepo unificado con un solo Git y ramas `main` (prod) y `test` (dev)|Acción correctiva y preventiva|Existencia de múltiples repositorios Git anidados y desincronizados que dificultaban la trazabilidad y las pruebas integradas.|Eliminación de gitlinks huérfanos; adopción de ramas estándar; decisiones arquitecturales D-01 a D-04 documentadas en `docs/DECISIONES.md`.|
 |CHG-03|06/11/2026|Implementación de perfil SQLite para desarrollo local desacoplado|Acción preventiva|Eliminar la dependencia estricta de conectividad a bases de datos cloud Supabase durante la ejecución de pruebas unitarias y desarrollo local.|Data Processing ejecuta 114 pruebas de contrato común entre SQLite y PostgreSQL/PostgREST; decisión D-05; soporte para 100,000 registros sintéticos.|
 |CHG-04|06/11/2026|Desarrollo de API Gateway alternativo en Go|Acción de optimización preventiva|El Gateway original en Spring Boot consumía ~283 MiB de RAM en reposo (imagen de 520 MB), comprometiendo el límite de planes gratuitos en la nube (< 512 MiB).|El Gateway en Go reduce el consumo a ~10-16 MiB de RAM (imagen de 16 MB); 30 pruebas unitarias registradas en la ficha del cambio (32 al 15/11/2026) y 0 diferencias en diff-testing (39 casos verificados; D-06).|
-|CHG-05|06/11/2026|Honestidad experimental: corrección de métricas de ML (Random Forest como modelo oficial)|Acción correctiva (observación docente)|El informe previo reportaba cifras sin respaldo experimental reproducible (XGBoost con RMSE 7.1 %, 45 ms, etc.).|Adopción transparente del pipeline de Random Forest a 15 min: MAE de 3.22 y RMSE de 4.59 pp en validación, MAE de 3.85 en test; explicitación de telemetría simulada.|
+|CHG-05|06/11/2026|Honestidad experimental: corrección de métricas de ML (Random Forest como modelo oficial)|Acción correctiva|El informe previo reportaba cifras sin respaldo experimental reproducible (XGBoost con RMSE 7.1 %, 45 ms, etc.).|Adopción transparente del pipeline de Random Forest a 15 min: MAE de 3.22 y RMSE de 4.59 pp en validación, MAE de 3.85 en test; explicitación de telemetría simulada.|
 |CHG-06|07/11/2026|Optimización multi-etapa de la imagen Docker de Prediction Service|Acción de optimización técnica|La imagen Docker original pesaba 2.85 GB debido a herramientas de notebook y librerías de entrenamiento no requeridas en inferencia en vivo.|Reducción del tamaño de la imagen a 510 MB y memoria en reposo a ~122 MiB mediante compilación multi-etapa; 100 pruebas pasadas y verificación en smoke.|
 |CHG-07|06/11/2026|Adaptación de formato de reportes históricos a JSON/CSV estructurado vía API|Acción correctiva|La generación de documentos PDF en el backend introducía dependencias pesadas y riesgo de fallos de memoria en contenedores pequeños.|Implementación del endpoint `GET /api/processing/v1/reports/historical-summary` con exportación JSON/CSV (121 pruebas pasadas en Data Processing) y Markdown.|
-|CHG-08|Noviembre 2026|Preparación de entorno de Staging en Render desde la rama `test`|Acción preventiva (observación docente)|La Guía de laboratorio 11 exige demostrar los servicios en un entorno cloud de calidad accesible mediante URLs públicas y no solo en localhost.|Configuración de servicios web para Gateway Go, Prediction y Data Processing; documentación en `docs/GUIA-DESPLIEGUE-RENDER.md` y decisión D-07.|
+|CHG-08|Noviembre 2026|Preparación de entorno de Staging en Render desde la rama `test`|Acción preventiva|La Guía de laboratorio 11 exige demostrar los servicios en un entorno cloud de calidad accesible mediante URLs públicas y no solo en localhost.|Configuración de servicios web para Gateway Go, Prediction y Data Processing; documentación en `docs/GUIA-DESPLIEGUE-RENDER.md` y decisión D-07.|
 |CHG-09|11/11/2026|Reenfoque del PMV3 hacia procesos de software y documento final con guía de uso|Acción correctiva (alineación con el curso)|El curso es de procesos de software; los Sprints 7 y 8 (17/11–30/11) se redefinen para documentar y verificar los procesos y entregar el documento final.|Tareas 7.1–8.7 en §VII.5.3 (ampliadas el 11/11 para cubrir los entregables de la Unidad IV) y Gantt actualizados; RBAC VIEWER y reportes JSON/CSV se mantienen como hechos del Sprint 6; PDF, CO2e (HU-10) y ampliación del experimento (HU-16) pasan a trabajo futuro (el PDF se implementó después, en el Sprint 7).|
 
 ### VII.8. Gestión de cambios derivada del Congreso de Ingeniería (CHG-001-2026)
@@ -2527,7 +2527,7 @@ Figura VIII.3.f. Frontend: node --test, 48 pass y 0 fail.
 Figura VIII.3.g. Simulator: unittest en Docker python:3.12, Ran 10 tests, OK.
 
 
-![Resultado del smoke test de integración 14/14 registrado en docs/evidencias/smoke-20261106.json (fotograma del video de la Unidad III grabado el 10/11/2026, episodio 4)](../informe-corregido/evidencias-nube/captura-C302-smoke.png)
+![Resultado del smoke test de integración 14/14 registrado en el archivo de evidencias smoke-20261106.json (fotograma del video de la Unidad III grabado el 10/11/2026, episodio 4)](../informe-corregido/evidencias-nube/captura-C302-smoke.png)
 
 Figura VIII.4. Verificación de integración de extremo a extremo: smoke test de 14 comprobaciones sobre el stack local (06/11/2026).
 
@@ -2629,7 +2629,7 @@ Tabla 29. Calidad de la ingesta de telemetría y tratamiento aplicado
 | Registros con `quality = ok` | 864 | 100,0 % | Sin brechas temporales ni valores nulos; no fue necesaria interpolación. |
 | Registros con `origin = simulated` | 864 | 100,0 % | Datos sintéticos para validación técnica, no observaciones reales. |
 
-Se aclara que los 864 registros representan la serie temporal de un único nodo de referencia utilizada para el benchmark de Machine Learning, y no la suma de las métricas de los 50 servidores simulados; por su tamaño, los resultados son una validación técnica y no una evaluación con carga real.
+Los 864 registros representan la serie temporal de un único nodo de referencia utilizada para el benchmark de Machine Learning, y no la suma de las métricas de los 50 servidores simulados; por su tamaño, los resultados son una validación técnica y no una evaluación con carga real.
 
 Para generar los datos de prueba del entorno de persistencia y poblar las tablas iniciales de la base de datos relacional PostgreSQL / Supabase, se utilizó el siguiente script de desarrollo:
 
@@ -2892,7 +2892,7 @@ Tabla 30. Verificaciones del PMV3 y su estado real al 25/11/2026
 | Desarrollo (flujo Git) | PR revisado por otro integrante | PR #7 (`test`→`main`) aprobado por Jhonny Quintana y fusionado con 12 checks en verde | Figuras VIII.48 y VIII.48.a | Ejecutada |
 | Integración continua | Historial de `ci.yml` | Ejecuciones en verde en los PR integrados | Figura VIII.49 | Ejecutada |
 | Rendimiento y ML | Latencia, *throughput* y métricas de ML | Prediction: latencia mediana de 97 ms con 1 usuario y 1,14 s con 8 concurrentes; *throughput* de 9,8 a 7,0 req/s (H-03). Arranque en frío de 12,6–69,5 s. Métricas de ML sin cambios (§VIII.1.3) | Ingeniería inversa; Figura VIII.45 | Ejecutada |
-| Seguridad de datos (F-01) | RLS y columna `password` en Supabase | Columna corregida según el equipo, sin evidencia adjunta aún; RLS sin corregir | Capturas S11 y S12 (estado del 12/11/2026) | **Parcial** |
+| Seguridad de datos (F-01) | RLS y columna `password` en Supabase | Columna: corrección pendiente de evidencia; RLS sin corregir | Capturas S11 y S12 (estado del 12/11/2026) | **Parcial** |
 | Sesión real (F-03) | Dashboard `/dev/` con cuenta del equipo | Validación de punta a punta no realizada | — | **Parcial** |
 | Usuarios finales | Sesión con usuarios ajenos al desarrollo y acta | Sin acta registrada en el repositorio a la fecha de corte | — | **Pendiente** |
 | Video y póster | Lista de cotejo de la Unidad IV | Video de la Unidad III reutilizado sin cambios (Anexo A); póster en `exportados/semana15/` | Anexo A | Ejecutada |
@@ -3063,7 +3063,7 @@ Tabla 33. Estado auditable de los módulos del proyecto
 |---|---|---|---|---|---|
 | PoC de Machine Learning | Predicción de demanda de CPU a 15 min | PMV1 | Demostrado | `software/prediction/results/manifest.json` | Dictamen GO CON CONDICIONES. Random Forest con MAE 3,22 pp en validación y 3,85 pp en test. Datos simulados. |
 | Observabilidad e ingesta | Recolección continua de telemetría a 15 s | PMV1 | Demostrado | Prometheus targets en UP; 112 pruebas en Monitoring | Recolección activa desde simulador sintético. No prueba disponibilidad anual del 100 %. |
-| Pipeline ETL y limpieza | Tratamiento de brechas temporales (3,2 % nulos) | PMV1 | Demostrado | Suite Data Processing (128 aprobadas y 8 omitidas al 19/11/2026) | Interpolación lineal en brechas breves (< 1 min) e imputación por mediana. 0,0 % nulos post-tratamiento. |
+| Pipeline ETL y limpieza | Tratamiento de brechas temporales | PMV1 | Demostrado | Suite Data Processing (128 aprobadas y 8 omitidas al 19/11/2026) | Interpolación lineal en brechas breves e imputación por mediana, cubiertas por pruebas; la serie de referencia no tenía nulos. |
 | Persistencia y datos | Esquema relacional y adaptadores duales | PMV1 | Demostrado | Contratos duales SQLite y PostgreSQL / Supabase | Perfil de desarrollo SQLite con 121 tests compartidos con PostgreSQL (15/11/2026). Procedimientos en Supabase. |
 | Prediction Service | API REST de inferencia de demanda | PMV2 | Demostrado | Microservicio FastAPI; 116 pruebas aprobadas al 19/11/2026 | Endpoints `/v1/predictions` y `/v1/recommendations`. Latencia mediana de 97 ms con un usuario; 1,14 s con 8 concurrentes (cuello de botella H-03, ingeniería inversa). |
 | Policy/Safety Engine | Reglas de SLA y guardrails de seguridad | PMV2 | Demostrado | Módulo de políticas en Prediction; modo Recommendation-Only | Modo asistivo con `executionAllowed=false`. Umbrales CPU $\le 80\,\%$, latencia $\le 2\,000\text{ ms}$. |
@@ -3073,7 +3073,7 @@ Tabla 33. Estado auditable de los módulos del proyecto
 | Control perimetral (RBAC) | Roles de seguridad en API Gateway | PMV2–3 | Demostrado en el Gateway; elusible en la nube (H-01), mitigado parcialmente | Gateway Java (19 pruebas) y Gateway Go (40 pruebas); secreto `X-Green-Gateway-Secret` | ADMIN, OPERATOR y VIEWER con validación JWT. Prediction y Data Processing siguen siendo accesibles directamente en Render; solo las rutas de decisiones exigen el secreto del Gateway (401 sin él, verificado el 25/11/2026). |
 | Experimento comparativo | Aprovisionamiento reactivo vs predictivo | PMV3 | Demostrado | Manifiesto de experimento en test set ($n = 126$) | Margen 10 % reduce riesgo de SLA de 15,9 % a 9,5 % (−6,35 pp). Energía modelada −0,17 % con margen del 10 % (sin ahorro probado). |
 | Decisión humana (HU-07) | Aprobar o rechazar recomendaciones con auditoría | PMV3 | Parcial (probado de forma automatizada; persistencia efímera) | Rutas `/v1/recommendations/{id}/decisions`; 16 pruebas en Prediction | Registro con usuario, rol, comentario y SHA-256; `executionAllowed=false`. En Render se guarda en SQLite efímero: la migración a Supabase no está aplicada. No existe adaptador Supabase; falta la validación con sesión real. |
-| Seguridad de datos (RLS) | Políticas RLS y columna `password` en Supabase (F-01 / H-02) | PMV3 | Parcial | Capturas S11 y S12 del 12/11/2026 (estado previo) | Columna `password`: corregida según el equipo, sin evidencia adjunta aún. Políticas RLS: pendientes. |
+| Seguridad de datos (RLS) | Políticas RLS y columna `password` en Supabase (F-01 / H-02) | PMV3 | Parcial | Capturas S11 y S12 del 12/11/2026 (estado previo) | Columna `password`: corrección pendiente de evidencia. Políticas RLS: pendientes. |
 | Sesión real en el dashboard | Validación con cuenta del equipo (F-03) | PMV3 | Parcial | Captura S13 (semana 13) | Sesión en `localStorage`; falta la validación de punta a punta con sesión real de Aprobar/Rechazar, PDF y tabla accesible. |
 
 ---
@@ -3195,7 +3195,7 @@ Tabla 34.b. Hallazgos OWASP y estado de corrección al 25/11/2026
 |---|---|---|
 | OW-01 políticas RLS permisivas (A01) | Verificado el 12/11/2026 (S11) | Pendiente |
 | OW-02 puertos de Compose (A01) | Publicados solo en 127.0.0.1 (S29) | Pendiente (severidad baja) |
-| OW-03 columna `password` (A04) | Estado previo en S12 | Corregido según el equipo, sin evidencia adjunta aún |
+| OW-03 columna `password` (A04) | Estado previo en S12 | Corrección pendiente de evidencia |
 | OW-04 contraseñas sintéticas en Excel (A04) | El archivo sigue versionado (S30) | Pendiente |
 | OW-05 sin *rate limiting* (A06) | S21 | Pendiente |
 | OW-06 y OW-07 cabeceras HTTP (A02) | Commit `d24d86f`; S07, S07a y S07b | Corregido (ola 1) |
@@ -3254,7 +3254,7 @@ Se ejecutaron la ingeniería inversa (23 hallazgos), la evaluación oficial FURP
 - Carencia de instrumentación eléctrica de medición directa (PDU inteligentes).
 - Incremento del error de predicción durante eventos de pico extremo de demanda.
 - Despliegue en capa gratuita de nube pública sujeto a latencias por arranques en frío.
-- Seguridad parcial: H-01 mitigado solo en las rutas de decisiones; políticas RLS «Permitir todo» pendientes (verificadas el 12/11/2026); columna `password` corregida según el equipo, sin evidencia adjunta aún; sin *rate limiting* ni auditoría de 401/403.
+- Seguridad parcial: H-01 mitigado solo en las rutas de decisiones; políticas RLS «Permitir todo» pendientes (verificadas el 12/11/2026); columna `password` con corrección pendiente de evidencia; sin *rate limiting* ni auditoría de 401/403.
 - Según la ingeniería inversa (H-14), el modelo se entrenó con un nodo sintético y 864 registros y se aplica a 50 nodos.
 - La calidad FURPS+/OWASP no se volvió a medir después de la ola 2.
 - Las decisiones HU-07 se guardan en SQLite efímero en Render y se pierden al reiniciar el servicio.
@@ -3491,82 +3491,8 @@ df_logs.to_csv('tabla_logs.csv', index=False, encoding='utf-8-sig')
 ```
 
 ### Anexo C. Observaciones del docente y su atención
-#### 1. Análisis del problema
-**Observación: Árbol de problemas**
 
-Se requiere incorporar, al finalizar el apartado de Análisis del Problema, el gráfico correspondiente al árbol de problemas. Este deberá representar de manera clara y jerárquica las causas y los efectos asociados al problema central, estableciendo relaciones causales coherentes y fundamentadas en datos concretos del proyecto.
-
-#### 2. Competencias profesionales (parcialmente)
-**Observación: Incorporación de la retroalimentación de la sesión anterior**
-
-**2.1. Competencia: El Ingeniero y la Sociedad**
-
-El desarrollo de esta competencia se encuentra incompleto. Se requiere ampliar y detallar todos los aspectos evaluados, asegurando que el contenido responda íntegramente a los criterios establecidos y a las observaciones formuladas por el docente.
-
-**2.2. Competencia: Uso de Herramientas Modernas**
-
-El desarrollo de esta competencia se encuentra incompleto. Se requiere integrar y fortalecer los contenidos correspondientes, incorporando las observaciones y recomendaciones proporcionadas previamente, de manera que se evidencie adecuadamente el desarrollo de las competencias profesionales.
-
-#### 3. Historias de usuario, diseño de ingeniería y presentación de tablas (parcialmente)
-**3.1. Criterios de aceptación de las historias de usuario**
-
-Se requiere incorporar los criterios de aceptación directamente en el cuadro de historias de usuario, de modo que cada historia presente las condiciones necesarias para verificar el cumplimiento de sus funcionalidades y requisitos.
-
-**3.2. Diseño de ingeniería**
-
-Se debe revisar, completar e integrar adecuadamente el diseño de ingeniería dentro del informe, garantizando su coherencia con los requerimientos, la arquitectura y los componentes desarrollados en el proyecto.
-
-**3.3. Numeración de tablas**
-
-Se requiere establecer una numeración formal, correlativa y uniforme para todas las tablas del documento, utilizando la denominación estándar: *Tabla 1, Tabla 2, Tabla 3*, y así sucesivamente.
-
-#### 4. Cronograma y plazos académicos (parcialmente)
-**4.1. Tabla de trazabilidad de hitos**
-
-Se identificó que la planificación contempla actividades e hitos programados hasta el 12 de diciembre de 2026, pese a que el periodo lectivo culmina a finales de noviembre. Se requiere revisar, recortar y reajustar las fechas para garantizar su correspondencia con el calendario académico.
-
-**4.2. Cronograma general del proyecto**
-
-Se debe reprogramar el cronograma general, asegurando que las actividades, entregables e hitos previstos se desarrollen dentro del periodo lectivo establecido por la universidad.
-
-#### 5. Pruebas y validación de la solución
-**5.1. Agrupación de pruebas por Producto Mínimo Viable (PMV)**
-
-Se requiere organizar y clasificar las pruebas de acuerdo con el PMV al que pertenecen, identificando explícitamente las historias de usuario evaluadas en cada fase.
-
-**5.2. Identificación y vinculación de las pruebas**
-
-Cada prueba deberá contar con un rótulo que permita establecer su relación directa con el enunciado de la historia de usuario correspondiente y con la prueba de concepto desarrollada previamente.
-
-**5.3. Organización según criterios de aceptación**
-
-Se requiere estructurar las pruebas en función de los criterios de aceptación definidos para cada historia de usuario, de manera que cualquier evaluador pueda comprobar el cumplimiento de los requisitos y validar la implementación de las funcionalidades.
-
-#### 6. Discusión de resultados
-**Observación: Comparación con el marco teórico y los antecedentes**
-
-Se requiere desarrollar la discusión de resultados mediante un análisis comparativo entre los resultados obtenidos durante la implementación y evaluación de los PMV y los antecedentes científicos presentados en el marco teórico.
-
-La discusión deberá identificar y explicar las similitudes y diferencias entre los resultados del proyecto y los hallazgos de las investigaciones consultadas.
-
-#### 7. Referencias bibliográficas, video de sustentación y tablero de gestión (parcialmente)
-**7.1. Normalización de citas y referencias bibliográficas**
-
-Se requiere adecuar las citas y referencias bibliográficas a la norma ISO exigida por la universidad, garantizando uniformidad, consistencia y cumplimiento de los criterios de presentación académica.
-
-**7.2. Video de sustentación**
-
-El video de sustentación deberá incorporar los rótulos y seguir el guion establecido en la lista de cotejo correspondiente. No será suficiente presentar únicamente un video breve de un minuto; se deberá desarrollar la demostración conforme a los requisitos de evaluación establecidos.
-
-**7.3. Actualización y organización del tablero Jira/Trello**
-
-Se observó que el tablero de gestión presenta únicamente una historia de usuario en estado terminado.
-
-Se requiere actualizar y organizar las historias de usuario de acuerdo con su estado real de avance, diferenciando claramente las actividades terminadas de aquellas que se encuentran en proceso.
-
-Asimismo, cada historia deberá contar con evidencias desagregadas que permitan verificar su implementación y seguimiento.
-
-Finalmente, se deberá incorporar en cada historia de usuario el código correspondiente al Producto Mínimo Viable al que pertenece, utilizando una nomenclatura uniforme, por ejemplo: PMV1-HU01.
+La tabla resume dónde se atiende cada observación recibida en entregas anteriores.
 
 Tabla 35. Atención de las observaciones del docente
 

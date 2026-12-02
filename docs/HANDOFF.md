@@ -506,3 +506,9 @@ Guion del video adaptado a grabación por partes (2026-11-08): sección 0.5 (qui
 - Exportación: `md_a_docx.py --toc-antes "RESUMEN EJECUTIVO" --indices`. Luego `actualizar_word.ps1` falló con COMException al ejecutarlo vía bash con rutas relativas (el usuario tenía Word abierto con otro documento); con rutas absolutas desde PowerShell funcionó: 182 páginas. Revisadas con pypdfium2 las págs. 13, 57 y 81.
 - El póster NO se modificó; contiene «80 640 muestras» y «nulos 3,2 % → 0,0 %». Queda a decisión del usuario.
 - Guion de exposición por roles, solo local (excluido de git).
+
+## 02/12/2026 (2) — Informe limpio, póster corregido y PR a main
+- Un subagente Sonnet quitó unos 19 comentarios del informe dirigidos a la revisión («en atención a las observaciones docentes», «según el equipo, sin evidencia adjunta» → «corrección pendiente de evidencia», «Nota aclaratoria», rutas `docs/TOOLS_EVALUATION.md`) y redujo el Anexo C a la Tabla 35. Se conservaron las limitaciones y la honestidad experimental. Claude revisó el diff y quitó el último «3,2 % nulos» de la tabla de entregables; la interpolación existe en `process_metrics.py` y en `prediction/src/preprocessing`.
+- Póster: «80 640 muestras» → «864 registros de 1 nodo, cada 5 min»; «nulos 3,2 % → 0,0 %» → «serie de referencia sin nulos». `render_poster.sh` dio un PDF de 1 página.
+- Informe reexportado: 180 páginas. pypdfium2 confirma que ya no aparece «80 640»; se revisó a la vista la última página (Anexo H con el póster nuevo).
+- Guion de exposición alineado (solo local).

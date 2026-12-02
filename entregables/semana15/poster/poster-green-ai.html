@@ -187,7 +187,7 @@ tr:nth-child(even) td{background:var(--claro)}
 <div class="fig">Fig. 2. Registros por nivel de CPU (datos simulados).</div>
 </div>
 </div>
-<div class="nota"><b>Planificación:</b> ágil (4,85/5) frente a híbrido (4,35) y predictivo (2,50); 3 PMV en 8 sprints.<br><b>Requisitos y arquitectura:</b> 20 RF y 9 RNF; hexagonal (4,30/5).<br><b>PoC (dataset-sim-001, 80 640 muestras):</b> hipótesis H1 aceptada; Random Forest con menor error que persistencia y media móvil. Dictamen: <b>GO con condiciones</b> (trazas reales, picos, respaldo, potencia modelada, decisión humana).</div>
+<div class="nota"><b>Planificación:</b> ágil (4,85/5) frente a híbrido (4,35) y predictivo (2,50); 3 PMV en 8 sprints.<br><b>Requisitos y arquitectura:</b> 20 RF y 9 RNF; hexagonal (4,30/5).<br><b>PoC (dataset-sim-001, 864 registros de 1 nodo, cada 5 min):</b> hipótesis H1 aceptada; Random Forest con menor error que persistencia y media móvil. Dictamen: <b>GO con condiciones</b> (trazas reales, picos, respaldo, potencia modelada, decisión humana).</div>
 </div>
 
 <div class="u">
@@ -203,7 +203,7 @@ tr:nth-child(even) td{background:var(--claro)}
 <tr><td><b>Uso de herramientas modernas</b></td><td>Prediction 2,85 GB → 510 MB; Gateway Go 16,2 MB</td></tr>
 </table>
 <div style="font-size:23px;margin-top:-4px">* Transversales y específicas.</div>
-<div class="nota"><b>Diseño:</b> PostgreSQL (19/20) sobre Supabase; tablas de equipos, telemetría, perfiles y roles.<br><b>Costos:</b> valor referencial S/ 24 872,40 (640 h); desembolso real S/ 0,00.<br><b>PMV1 (GO a PMV2):</b> telemetría de 50 servidores cada 15 s; nulos 3,2 % → 0,0 %.</div>
+<div class="nota"><b>Diseño:</b> PostgreSQL (19/20) sobre Supabase; tablas de equipos, telemetría, perfiles y roles.<br><b>Costos:</b> valor referencial S/ 24 872,40 (640 h); desembolso real S/ 0,00.<br><b>PMV1 (GO a PMV2):</b> telemetría de 50 servidores cada 15 s; serie de referencia sin nulos.</div>
 </div>
 
 <div class="u">

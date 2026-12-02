@@ -3,7 +3,7 @@
 ## EMPEZAR AQUÍ (02/12/2026)
 - Informe U-IV corregido tomando como modelo el informe de Anemia Junín (`C:/Practicas/202620/ProcesosSoftware/exportados/semana-15/Porras-Auqui-Huamani-informe-unidad-IV.docx`, revisado por el mismo docente). Reexportado: `exportados/semana15/Porras-Huaman-Barrera-Quintana-informe-unidad-IV.docx/.pdf` (182 págs.).
 - Hecho: tabla «Control de cambios» (Tabla 0, tras el Abstract), dataset 864 registros, integración Python–Supabase (§VI.3, Tabla 13.a), falsos positivos (§V.2), herramientas de apoyo (Tablas 8.48–8.51), Recomendaciones (§X.3).
-- **El póster impreso aún dice «80 640 muestras» y «nulos 3,2 % → 0,0 %»** (Resultados I y II), y su PNG está en el Anexo H. El usuario decide si se corrige (ya se imprimió).
+- Póster corregido (aún no se había impreso): «864 registros de 1 nodo, cada 5 min» y «serie de referencia sin nulos». El informe se limpió de comentarios dirigidos a la revisión (Anexo C reducido a la Tabla 35), quedan 180 págs. PR `test`→`main` abierto; fusionarlo es decisión del usuario.
 - Pendiente del equipo: Gantt y % de avance al cierre, capturas con URL, evidencia de `password`/RLS, acta de usuarios, confirmar las «6 competencias». Pendiente opcional de agente: unificar la numeración de tablas y figuras, y ordenar las referencias por aparición.
 - Guion de exposición por roles: `entregables/semana15/exposicion/guion-exposicion-poster.md` (**solo local**, excluido en `.git/info/exclude`).
 
