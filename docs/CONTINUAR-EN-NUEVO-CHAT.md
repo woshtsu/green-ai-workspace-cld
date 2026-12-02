@@ -1,4 +1,24 @@
-# Continuar en un chat nuevo (resumen al 2026-11-07, tarde — semana 13)
+# Continuar en un chat nuevo (resumen al 2026-11-26)
+
+## EMPEZAR AQUÍ (02/12/2026)
+- Informe U-IV corregido tomando como modelo el informe de Anemia Junín (`C:/Practicas/202620/ProcesosSoftware/exportados/semana-15/Porras-Auqui-Huamani-informe-unidad-IV.docx`, revisado por el mismo docente). Reexportado: `exportados/semana15/Porras-Huaman-Barrera-Quintana-informe-unidad-IV.docx/.pdf` (182 págs.).
+- Hecho: tabla «Control de cambios» (Tabla 0, tras el Abstract), dataset 864 registros, integración Python–Supabase (§VI.3, Tabla 13.a), falsos positivos (§V.2), herramientas de apoyo (Tablas 8.48–8.51), Recomendaciones (§X.3).
+- Póster corregido (aún no se había impreso): «864 registros de 1 nodo, cada 5 min» y «serie de referencia sin nulos». El informe se limpió de comentarios dirigidos a la revisión (Anexo C reducido a la Tabla 35), quedan 180 págs. PR `test`→`main` abierto; fusionarlo es decisión del usuario.
+- Pendiente del equipo: Gantt y % de avance al cierre, capturas con URL, evidencia de `password`/RLS, acta de usuarios, confirmar las «6 competencias». Pendiente opcional de agente: unificar la numeración de tablas y figuras, y ordenar las referencias por aparición.
+- Guion de exposición por roles: `entregables/semana15/exposicion/guion-exposicion-poster.md` (**solo local**, excluido en `.git/info/exclude`).
+
+### 30/11/2026
+- Nuevo: póster con capturas de PMV1–3 (eab1c1a) y **plan de acción ICACIT** en `entregables/semana15/reporte-icacit-2026-11-30.md` §4 (acciones 1–8 de agente en el texto del informe; 9–14 del equipo). El informe .md sigue en `9e2d172`.
+
+### Antes (26/11/2026)
+- Rama **`test`**, publicada en `origin/test` (push autorizado el 26/11). `main` sin tocar: no abrir PR ni fusionar sin autorización.
+- Lista de trabajo con casillas: **[CHECKLIST-OBSERVACIONES-2026-11-26.md](CHECKLIST-OBSERVACIONES-2026-11-26.md)** (seguirla en orden; primero el dataset, y la imagen del MVP en el póster que pidió el docente).
+- Hecho: informe U-IV `.md` corregido, wireframes, factores ponderados, póster según plantilla y sílabo, reporte ICACIT reevaluado (`entregables/semana15/reporte-icacit.md`). Sin reexportar Word/PDF del informe.
+- Auditorías de apoyo: `docs/evidencias/auditoria-20261126/`. Póster: `bash herramientas_IA/exportacion/render_poster.sh`.
+- Entrega aproximada: primera semana de diciembre; la revisión del póster era el 26/11.
+- Trabajo: Claude coordina y delega en subagentes baratos (ahorro de tokens); preguntar antes de corregir si algo no está claro.
+
+Lo que sigue más abajo es historial.
 
 Lee primero `AGENTS.md`, `docs/HANDOFF.md` y este archivo. Rama de trabajo: **`test`** (publicada en `origin/test`). `main` no se tocó desde el retiro del workspace antiguo.
 
@@ -93,3 +113,33 @@ Roles del §4.3 alineados con el acta; responsables OWASP iguales en Word y Exce
 - Ola 2 implementada e integrada en `test` (HU-07 decisiones, HU-13 PDF, U-02, F-06, S-01; F-04 y P-01 documentados). 492 pruebas aprobadas con capturas reales.
 - Resumen para el equipo: `entregables/semana14/sprint7-ola2-implementacion.md`; reporte ICACIT: `entregables/semana14/reporte-icacit.md`.
 - Siguiente: autorización para desplegar (test → main, `GATEWAY_SHARED_SECRET` en Render), F-01 RLS, F-03 sesión real, informe final (Sprint 8, aplicar mejoras del reporte ICACIT).
+
+### Estado 26/11/2026 — levantamiento de observaciones (entrega en ~1 semana)
+Decisiones del usuario:
+- Informe: por ahora solo cambios en `entregables/` (.md), sin reexportar. El póster nuevo se revisa el 26/11: guía en `guias/semana15-16/plantillas-poster/`.
+- Referencias solo al final. Factores ponderados para **todas** las herramientas (Claude redacta, equipo valida).
+- Cap. VI (ingeniería): wireframes explicados en vez de capturas de la app; prototipos por PMV (wireframes) tras cada flujo; capturas reales solo en pruebas.
+- 4 conclusiones, una por objetivo específico (sin conclusión aparte del general).
+- Discusión de pruebas y resultados respecto a los entregables, **en párrafos** (no tablas).
+- FURPS+/OWASP oficial: semana 13 (86 %, OWASP 83,5, apto) más correcciones posteriores. El equipo informa que la columna `password` ya se corrigió (falta evidencia).
+- ICACIT: el docente lo evalúa con NotebookLM (prompt no revelado); mejorar el informe/reporte y volver a ejecutarlo.
+
+Avance 26/11 (tarde): informe `.md` corregido (ahora es la fuente de verdad; el script exige `--forzar`), póster ajustado al sílabo. Siguiente: revisión del equipo (póster hoy), validar factores ponderados, mejorar y volver a ejecutar el ICACIT, y solo entonces reexportar Word/PDF. Dudas abiertas al final de `docs/HANDOFF.md`.
+
+**Anotado para hacer después (desde otra PC):**
+1. Recapturar las evidencias mostrando el link (lista: auditoría del 26/11; Cap. VI Fig. 2–4, 6, 8, 9; Trello VII.6.3–6.9; Cap. VIII; Anexo A.2–A.9) y tapar las contraseñas de la Fig. VIII.13 y Anexo B.
+2. Actualizar % de avance del PMV y Gantt ejecutado (corte actual 11/11: PMV1 13/13, PMV2 8/13, PMV3 0/14); confirmar tareas de Sprints 7–8 y Trello. Corregir la tarea «Cluster Kubernetes desplegado» marcada como completada.
+3. Programar el adaptador Supabase para las decisiones HU-07 (hoy solo `software/prediction/src/decisions/adapters/sqlite_repository.py` y la migración `001_recommendation_decisions.sql` sin aplicar), con pruebas. Mientras tanto, en anexos enlazar los adaptadores existentes (Supabase y SQLite de históricos en `software/data-processing/infrastructure/adapters/input/`, SQLite de decisiones) y declarar este pendiente.
+4. Validación con usuarios finales: **sigue declarada como pendiente** en el informe (decisión del usuario, 26/11). La consulta con el experto (Fig. A.1) no se presenta como acta; revisar su pie, porque la imagen es una foto y no un formulario.
+
+### Estado 25/11/2026 (noche) — entrega S15 generada
+- Informe final: `exportados/semana15/Porras-Huaman-Barrera-Quintana-informe-unidad-IV.pdf` (129 págs.), fuente `entregables/semana15/informe-unidad-IV.md`, regenerable con `herramientas_IA/exportacion/construir_informe_iv.py` + `md_a_docx.py` + `actualizar_word.ps1` + Word COM.
+- Póster: `exportados/semana15/poster-green-ai.pdf` / `.png`, fuente `entregables/semana15/poster/poster-green-ai.html`.
+- Congreso: informe `exportados/semana15/Porras-Huaman-Barrera-Quintana-informe-congreso.pdf`, resumen para el equipo `exportados/semana15/resumen-hallazgo-congreso-equipo.pdf`; CHG-001-2026 aprobado, no implementado (§VII.8 del informe final, ahora 136 págs.).
+- Pendientes en orden: 1) acta de usuarios finales (§VIII.2.3 dice que no hay); 2) F-01 RLS y columna `password` en Supabase; 3) F-03 sesión real; 4) migración de decisiones HU-07 a Supabase; 5) QR en el póster (falta paquete qrcode).
+
+### Estado 25/11/2026 (tarde) — para el chat del entregable S15
+- Ola 2 desplegada en Render (gateway Go, prediction y data-processing en `c807af9`, servicios en rama `test` con autoDeploy OFF → desplegar manualmente). `GATEWAY_SHARED_SECRET` configurado por el usuario. PDF y decisiones verificados (curl y logs de Render).
+- PR #7 aprobado por CristhianQuintana (Jhonny) y fusionado en main (51234b4). Evidencia C310 actualizada en el informe corregido (124 páginas).
+- Pruebas al 19/11: 492 aprobadas (capturas `entregables/informe-corregido/evidencias-nube/captura-S7-*.png`).
+- Entrega S15 (cierre 25/11/2026 23:59): informe final PDF `Porras-Huaman-Barrera-Quintana-informe-unidad-IV.pdf`, video en anexo (enlace Drive, no se sube), póster. Ver prompt del usuario.

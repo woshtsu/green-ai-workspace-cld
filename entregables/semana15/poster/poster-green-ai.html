@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Póster Green AI</title>
+<style>
+/* Lienzo 2384 x 3370 px; el PDF se escala a A1 (594 x 841 mm) */
+@page{size:2384px 3370px;margin:0}
+@media print{@page{size:594mm 841mm}html{zoom:.9418}}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--azul:#2f5be0;--azul2:#1f43b8;--claro:#e9eefc;--tinta:#14192b}
+html,body{width:2384px;height:3370px;overflow:hidden;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Segoe UI",Arial,sans-serif;font-size:28px;line-height:1.26;color:var(--tinta);display:flex;flex-direction:column}
+b{color:var(--azul2)}
+svg{display:block;width:100%;height:auto;font-family:"Segoe UI",Arial,sans-serif;fill:#14192b}
+header{height:320px;background:var(--azul);color:#fff;padding:20px 56px 16px;display:grid;grid-template-columns:1fr 470px;gap:40px;flex:none}
+header h1{font-size:57px;line-height:1.08;font-weight:700}
+header .au{font-size:36px;font-style:italic;margin-top:4px}
+header .in{font-size:24px;font-style:italic;line-height:1.2}
+sup{font-size:.6em}
+.marca{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between}
+.proy{display:flex;align-items:center;gap:24px}
+.proy img{width:150px;height:150px;border:5px solid #fff;border-radius:44px}
+.proy div{font-size:68px;font-weight:800;line-height:1}
+.proy small{display:block;font-size:29px;font-weight:400;letter-spacing:5px;margin-top:10px}
+.uc{background:#fff;border-radius:12px;padding:10px 18px}
+.uc img{display:block;width:230px}
+main{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:18px 44px 24px;min-height:0}
+.fila{display:grid;gap:44px}
+.f1{grid-template-columns:780px 1fr}
+.f3{grid-template-columns:1290px 1fr}
+section{display:flex;flex-direction:column;min-width:0}
+.barra{height:66px;background:var(--azul);border-radius:33px;display:flex;align-items:center;color:#fff;margin-bottom:12px;flex:none}
+.barra i{width:82px;height:82px;border-radius:50%;background:#fff;border:7px solid var(--azul);color:var(--azul);font-style:normal;font-weight:800;font-size:46px;display:flex;align-items:center;justify-content:center;margin-right:26px;flex:none}
+.barra h2{font-size:42px;font-weight:500}
+p{margin-bottom:8px}
+ul{padding-left:32px}li{margin-bottom:2px}
+h3{font-size:30px;color:var(--azul);line-height:1.18;margin-bottom:5px}
+.objetivo{border:4px solid var(--azul);border-radius:34px;padding:10px 24px 8px}
+.objetivo h3{text-align:center}
+.fig{font-size:24px;font-weight:600;line-height:1.2;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:25px;line-height:1.18}
+th{background:var(--azul);color:#fff;font-weight:600;padding:4px 9px;text-align:left}
+td{padding:3px 9px;border-bottom:2px solid #cfd8f3;vertical-align:top}
+tr:nth-child(even) td{background:var(--claro)}
+.num td:not(:first-child),.num th:not(:first-child){text-align:center}
+.sel td{font-weight:700}
+.met{display:grid;grid-template-columns:710px 1fr;gap:22px;align-items:start}
+.bloque{border-top:4px solid var(--claro);padding-top:6px;margin-top:6px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.u{border:3px solid #cfd8f3;border-radius:20px;padding:9px 18px 11px;display:flex;flex-direction:column;gap:7px}
+.u h3{display:flex;align-items:center;gap:14px;margin:0}
+.u h3 i{background:var(--azul);color:#fff;border-radius:50%;width:42px;height:42px;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}
+.dos{display:grid;gap:22px;align-items:start}
+.nota{background:var(--claro);border-radius:12px;padding:6px 14px;font-size:25px;line-height:1.22}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:2px 0 8px}
+.kpi div{background:var(--claro);border-radius:14px;padding:5px 10px;font-size:23.5px;line-height:1.12}
+.kpi strong{display:block;font-size:34px;white-space:nowrap;color:var(--azul2);line-height:1.15}
+.refs{display:grid;grid-template-columns:1fr 225px;gap:14px;align-items:stretch}
+.refs ol{list-style:none;padding:0;font-size:23px;line-height:1.13}
+.refs li{padding-left:42px;text-indent:-42px;margin-bottom:3px}
+.qr{background:var(--azul);color:#fff;border-radius:22px;padding:14px;text-align:center;align-self:start}
+.qr img{width:100%;display:block;border-radius:8px}
+.qr div{font-size:28px;font-weight:700;margin-top:10px;line-height:1.2}
+.qr span{display:block;font-size:24px;font-weight:400;margin-top:4px}
+</style></head><body>
+
+<header>
+<div>
+<h1>Green AI: sistema de monitoreo y predicción de demanda computacional para apoyar la gestión eficiente de recursos en entornos universitarios</h1>
+<div class="au">Porras R.<sup>1</sup>, Huamán L.<sup>1</sup>, Barrera G.<sup>1</sup>, Quintana J.<sup>1</sup></div>
+<div class="in"><sup>1</sup> Universidad Continental, EAP Ingeniería de Sistemas e Informática · Taller de Proyectos 1, NRC 30170<br>Docente: Jorge Alfredo Guevara Jiménez · Huancayo, 2026-20</div>
+</div>
+<div class="marca">
+<div class="proy"><img src="img/logo-green-ai.svg" alt="Logo Green AI"><div>Green AI<small>OBSERVATORIO</small></div></div>
+<div class="uc"><img src="img/logo-uc.png" alt="Universidad Continental"></div>
+</div>
+</header>
+
+<main>
+<div class="fila f1">
+
+<section>
+<div class="barra"><i>1</i><h2>Introducción</h2></div>
+<p>La demanda de cómputo en plataformas universitarias <b>fluctúa con el calendario académico</b> y suele atenderse de forma reactiva, con riesgo de saturación o de sobreaprovisionamiento. A escala mundial, los centros de datos consumieron <b>≈ 415 TWh en 2024 (1,5 % de la electricidad)</b>, con proyección de 945 TWh a 2030 [1]; no es una medición de la universidad. Como antecedente, Khan et al. predijeron cargas con ML sobre trazas reales: una red GRU obtuvo el menor RMSE [2].</p>
+<div class="objetivo">
+<h3>Objetivo general</h3>
+<p>Desarrollar y validar un prototipo experimental que integre monitoreo de infraestructura, series temporales y predicción de demanda para apoyar <b>recomendaciones explicables</b> de asignación de recursos, con trazabilidad, niveles de servicio y evaluación de eficiencia energética.</p>
+<ul>
+<li><b>Predecir</b> la CPU a 15 minutos.</li>
+<li><b>La persona decide:</b> <i>Recommendation-Only</i>, nada se ejecuta solo.</li>
+<li><b>Honestidad:</b> datos simulados y energía modelada.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<div class="barra"><i>2</i><h2>Métodos y Materiales</h2></div>
+<h3>a) Herramientas, UML y arquitectura</h3>
+<div class="met">
+<div>
+<svg viewBox="0 0 830 440" role="img" aria-label="Diagrama de componentes UML">
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#33406b"/></marker></defs>
+<g stroke="#33406b" stroke-width="2.5" fill="none" marker-end="url(#f)">
+<path d="M225 47H300"/><path d="M530 47H600" stroke-dasharray="8 6"/>
+<path d="M370 82L145 150"/><path d="M415 82V150"/><path d="M460 82L690 150"/>
+<path d="M135 232V300"/><path d="M135 408V380"/><path d="M415 232V300"/><path d="M260 340C400 262 560 275 640 236"/>
+</g>
+<g fill="#e9eefc" stroke="#2f5be0" stroke-width="3">
+<rect x="10" y="12" width="215" height="70" rx="6"/><rect x="300" y="12" width="230" height="70" rx="6"/><rect x="600" y="12" width="220" height="70" rx="6"/>
+<rect x="10" y="152" width="250" height="80" rx="6"/><rect x="290" y="152" width="250" height="80" rx="6"/><rect x="570" y="152" width="250" height="80" rx="6"/>
+<rect x="10" y="302" width="250" height="76" rx="6"/><rect x="290" y="302" width="250" height="76" rx="14"/>
+</g>
+<rect x="10" y="408" width="250" height="30" rx="6" fill="#e9eefc" stroke="#2f5be0" stroke-width="3"/>
+<g text-anchor="middle" font-size="28" font-weight="700">
+<text x="117" y="42">Frontend web</text><text x="415" y="42">API Gateway</text><text x="710" y="42">Supabase Auth</text>
+<text x="135" y="185">Monitoring</text><text x="415" y="185">Data Processing</text><text x="695" y="185">Prediction</text>
+<text x="135" y="333">Prometheus</text><text x="415" y="333">PostgreSQL</text><text x="135" y="432">Simulator</text>
+</g>
+<g text-anchor="middle" font-size="25">
+<text x="117" y="70">HTML · JavaScript</text><text x="415" y="70">Go / Java · JWT</text><text x="710" y="70">JWKS</text>
+<text x="135" y="216">Java · Spring Boot</text><text x="415" y="216">Python · FastAPI</text><text x="695" y="216">Python · Random F.</text>
+<text x="135" y="362">+ Grafana</text><text x="415" y="362">o SQLite (local)</text>
+</g>
+<g transform="translate(570,280)">
+<polygon points="45,0 215,0 255,70 215,140 45,140 5,70" fill="#fff" stroke="#2f5be0" stroke-width="3" stroke-dasharray="10 6"/>
+<polygon points="85,35 175,35 197,70 175,105 85,105 63,70" fill="#2f5be0"/>
+<text x="130" y="79" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">Dominio</text>
+<text x="130" y="27" text-anchor="middle" font-size="21">Puertos</text><text x="130" y="130" text-anchor="middle" font-size="21">Adaptadores</text>
+</g>
+</svg>
+<div class="fig">Fig. 1. Componentes UML (simplificado) y arquitectura hexagonal aplicada por servicio.</div>
+</div>
+<div>
+<ul>
+<li><b>Programación:</b> Python 3 (FastAPI, pandas), Java 21 (Spring Boot), Go 1.25, JavaScript.</li>
+<li><b>ML:</b> scikit-learn, XGBoost, MLflow.</li>
+<li><b>Diseño:</b> UML (componentes y despliegue), OpenAPI 3.1, hexagonal (puertos y adaptadores).</li>
+<li><b>Operación:</b> Docker Compose, Render, GitHub Pages y Actions.</li>
+<li><b>Gestión:</b> Scrum adaptado + PMBOK, Trello, Git <i>test</i> → <i>main</i>; citas ISO 690 [3].</li>
+<li><b>Pruebas:</b> JUnit, Pytest, <i>go test</i>, <i>node --test</i>.</li>
+<li><b>Apoyo IA:</b> Claude Code y Antigravity, con revisión del equipo.</li>
+<li><b>Código:</b> github.com/woshtsu/green-ai-workspace-cld</li>
+</ul>
+</div>
+</div>
+<div class="bloque">
+<h3>b) Resumen por unidades</h3>
+<table>
+<tr><th style="width:610px">Unidad según el sílabo</th><th style="width:500px">Trabajo realizado</th><th>Método / datos</th></tr>
+<tr><td><b>I</b> · Gestión del proyecto: iniciación y planificación</td><td>Idea, requisitos, arquitectura y PoC</td><td>Ishikawa 6M; Scrum</td></tr>
+<tr><td><b>II</b> · Diseño y construcción</td><td>Interfaces, base de datos, costos y PMV1</td><td>50 nodos simulados</td></tr>
+<tr><td><b>III</b> · Gestión del proyecto</td><td>Hitos, línea base, cambios y PMV2</td><td>4 modelos; MAE/RMSE</td></tr>
+<tr><td><b>IV</b> · Pruebas y planes de aseguramiento de la calidad</td><td>Criterios, pruebas, resultados y PMV3</td><td>FURPS+, OWASP</td></tr>
+</table>
+</div>
+</section>
+</div>
+
+<section>
+<div class="barra"><i>3</i><h2>Resultados</h2></div>
+<div class="res">
+
+<div class="u">
+<h3><i>I</i>Gestión: iniciación y planificación</h3>
+<div class="dos" style="grid-template-columns:650px 1fr">
+<div>
+<table class="num">
+<tr><th>Dataset sintético: 100 000 registros, 50 servidores</th><th style="width:180px">Valor</th></tr>
+<tr><td>CPU media / percentil 95</td><td>50,1 / 86,4 %</td></tr>
+<tr><td>RAM media / percentil 95</td><td>45,2 / 81,7 %</td></tr>
+<tr><td>Potencia simulada media / p95</td><td>318 / 630 W</td></tr>
+<tr><td>Registros sin cumplir SLA</td><td>6,13 %</td></tr>
+<tr><td>CPU &gt; 80 % / CPU &lt; 30 %</td><td>11,3 / 24,6 %</td></tr>
+</table>
+
+</div>
+<div>
+<svg viewBox="0 40 478 205" role="img" aria-label="Distribución del uso de CPU">
+<g fill="none" stroke-width="48" transform="rotate(-90 118 142)">
+<circle cx="118" cy="142" r="88" stroke="#9db4f5" pathLength="100" stroke-dasharray="24.6 75.4"/>
+<circle cx="118" cy="142" r="88" stroke="#2f5be0" pathLength="100" stroke-dasharray="64.1 35.9" stroke-dashoffset="-24.6"/>
+<circle cx="118" cy="142" r="88" stroke="#162a78" pathLength="100" stroke-dasharray="11.3 88.7" stroke-dashoffset="-88.7"/>
+</g>
+<text x="118" y="151" text-anchor="middle" font-size="27" font-weight="700">Uso CPU</text>
+<g font-size="26"><rect x="246" y="64" width="22" height="22" fill="#9db4f5"/><text x="278" y="83">&lt; 30 %: 24,6 %</text>
+<rect x="246" y="130" width="22" height="22" fill="#2f5be0"/><text x="278" y="149">30–80 %: 64,1 %</text>
+<rect x="246" y="196" width="22" height="22" fill="#162a78"/><text x="278" y="215">&gt; 80 %: 11,3 %</text></g>
+</svg>
+<div class="fig">Fig. 2. Registros por nivel de CPU (datos simulados).</div>
+</div>
+</div>
+<div class="nota"><b>Planificación:</b> ágil (4,85/5) frente a híbrido (4,35) y predictivo (2,50); 3 PMV en 8 sprints.<br><b>Requisitos y arquitectura:</b> 20 RF y 9 RNF; hexagonal (4,30/5).<br><b>PoC (dataset-sim-001, 864 registros de 1 nodo, cada 5 min):</b> hipótesis H1 aceptada; Random Forest con menor error que persistencia y media móvil. Dictamen: <b>GO con condiciones</b> (trazas reales, picos, respaldo, potencia modelada, decisión humana).</div>
+</div>
+
+<div class="u">
+<h3><i>II</i>Diseño y construcción · competencias</h3>
+<table>
+<tr><th style="width:420px">Competencia del sílabo*</th><th>Resultado (evidencia en el informe)</th></tr>
+<tr><td><b>Conocimientos de ingeniería</b></td><td>Series temporales, MAE/RMSE, E = ∫P dt</td></tr>
+<tr><td><b>Medioambiente y sostenibilidad</b></td><td>ODS 7, 9, 12; ODS 13 solo como método CO2e</td></tr>
+<tr><td><b>El ingeniero y la sociedad</b></td><td>Impacto, marco legal, riesgos; decisión humana</td></tr>
+<tr><td><b>Gestión de proyectos</b></td><td>Acta, RACI, riesgos, presupuesto y Trello</td></tr>
+<tr><td><b>Diseño y desarrollo de soluciones</b></td><td>Requisitos, base de datos y arquitectura</td></tr>
+<tr><td><b>Análisis de problemas</b></td><td>Causa raíz, árbol de problemas y dataset</td></tr>
+<tr><td><b>Uso de herramientas modernas</b></td><td>Prediction 2,85 GB → 510 MB; Gateway Go 16,2 MB</td></tr>
+</table>
+<div style="font-size:23px;margin-top:-4px">* Transversales y específicas.</div>
+<div class="nota"><b>Diseño:</b> PostgreSQL (19/20) sobre Supabase; tablas de equipos, telemetría, perfiles y roles.<br><b>Costos:</b> valor referencial S/ 24 872,40 (640 h); desembolso real S/ 0,00.<br><b>PMV1 (GO a PMV2):</b> telemetría de 50 servidores cada 15 s; serie de referencia sin nulos.</div>
+</div>
+
+<div class="u">
+<h3><i>III</i>Gestión del proyecto: PMV2 y cambios</h3>
+<table class="num">
+<tr><th>Validación (n = 125), p.p. de CPU</th><th>MAE</th><th>RMSE</th><th>MAE alta demanda*</th><th>MAE picos (n = 13)</th></tr>
+<tr><td>Persistencia</td><td>4,61</td><td>6,39</td><td>5,43</td><td>8,99</td></tr>
+<tr><td>Media móvil</td><td>3,74</td><td>5,19</td><td>4,44</td><td>7,25</td></tr>
+<tr class="sel"><td>Random Forest (elegido)</td><td>3,22</td><td>4,59</td><td>3,58</td><td>6,12</td></tr>
+<tr><td>XGBoost</td><td>3,46</td><td>4,79</td><td>3,86</td><td>6,21</td></tr>
+</table>
+<div style="font-size:25px;margin-top:-4px">* Subconjunto n = 32 con CPU sobre el percentil 75 (umbral 52,09 %).</div>
+<div class="dos" style="grid-template-columns:490px 1fr">
+<div>
+<svg viewBox="0 0 520 218" role="img" aria-label="Riesgo de SLA por margen">
+<g font-size="24.5"><rect x="40" y="2" width="20" height="20" fill="#9aa3b8"/><text x="68" y="20">Reactivo</text><rect x="200" y="2" width="20" height="20" fill="#2f5be0"/><text x="228" y="20">Predictivo (Green AI)</text></g>
+<path d="M20 180H505" stroke="#55607f" stroke-width="2"/>
+<g fill="#9aa3b8"><rect x="55" y="53" width="55" height="127"/><rect x="225" y="148" width="55" height="32"/><rect x="395" y="161" width="55" height="19"/></g>
+<g fill="#2f5be0"><rect x="112" y="104" width="55" height="76"/><rect x="282" y="148" width="55" height="32"/><rect x="452" y="161" width="48" height="19"/></g>
+<g font-size="24.5" font-weight="700" text-anchor="middle"><text x="82" y="46">15,9</text><text x="139" y="97">9,5</text><text x="252" y="141">4,0</text><text x="309" y="141">4,0</text><text x="422" y="154">2,4</text><text x="476" y="154">2,4</text></g>
+<g font-size="24.5" text-anchor="middle"><text x="111" y="209">Margen 10 %</text><text x="281" y="209">20 %</text><text x="448" y="209">30 %</text></g>
+</svg>
+<div class="fig">Fig. 3. Intervalos con CPU real &gt; capacidad reservada (%), n = 126.</div>
+</div>
+<div class="nota"><b>Prueba (n = 129):</b> MAE 3,85 y RMSE 5,45 p.p.; en picos el MAE sube a 8,45.<br><b>Error:</b> −30 % vs. persistencia; −14 % vs. media móvil.<br><b>Energía modelada:</b> &lt; 0,2 %; <b>sin ahorro</b>.<br><b>Cambios:</b> CHG-01 a 09; CHG-001-2026 sin implementar.</div>
+</div>
+</div>
+
+<div class="u">
+<h3><i>IV</i>Pruebas y calidad: PMV3</h3>
+<div class="dos" style="grid-template-columns:490px 490px;justify-content:space-between">
+<div>
+<svg viewBox="0 0 520 262" role="img" aria-label="Pruebas por servicio">
+<g font-size="24.5"><g text-anchor="end"><text x="185" y="25">Data Processing</text><text x="185" y="62">Prediction</text><text x="185" y="99">Monitoring</text><text x="185" y="136">Frontend</text><text x="185" y="173">Gateway Go</text><text x="185" y="210">Gateway Java</text><text x="185" y="247">Simulator</text></g>
+<g fill="#2f5be0"><rect x="196" y="4" width="270" height="28"/><rect x="196" y="41" width="245" height="28"/><rect x="196" y="78" width="236" height="28"/><rect x="196" y="115" width="133" height="28"/><rect x="196" y="152" width="84" height="28"/><rect x="196" y="189" width="40" height="28"/><rect x="196" y="226" width="30" height="28"/></g>
+<text x="472" y="25">128</text><text x="447" y="62">116</text><text x="438" y="99">112</text><text x="335" y="136">63</text><text x="286" y="173">40</text><text x="242" y="210">19</text><text x="232" y="247">14</text></g>
+</svg>
+<div class="fig">Fig. 4. <b>492 pruebas aprobadas</b> al 19/11 (8 omitidas en Data Processing).</div>
+</div>
+<div>
+<svg viewBox="0 0 520 262" role="img" aria-label="FURPS+ y OWASP antes y después de la ola 1">
+<g font-size="24.5"><rect x="40" y="2" width="20" height="20" fill="#9aa3b8"/><text x="68" y="20">Línea base</text><rect x="240" y="2" width="20" height="20" fill="#2f5be0"/><text x="268" y="20">Post ola 1</text></g>
+<path d="M30 225H500" stroke="#55607f" stroke-width="2"/>
+<g fill="#9aa3b8"><rect x="80" y="74" width="75" height="151"/><rect x="320" y="83" width="75" height="142"/></g>
+<g fill="#2f5be0"><rect x="160" y="70" width="75" height="155"/><rect x="400" y="75" width="75" height="150"/></g>
+<g font-size="25" font-weight="700" text-anchor="middle"><text x="117" y="66">84,0</text><text x="197" y="61">86,0</text><text x="357" y="74">79,0</text><text x="437" y="66">83,5</text></g>
+<g font-size="24.5" text-anchor="middle"><text x="157" y="253">FURPS+ (%)</text><text x="397" y="253">OWASP (/100)</text></g>
+</svg>
+<div class="fig">Fig. 5. Auditoría oficial (semana 13): <b>apto para producción con observaciones</b>.</div>
+</div>
+</div>
+<table>
+<tr><th style="width:300px">Verificación</th><th>Resultado</th></tr>
+<tr><td><b>Ingeniería inversa</b></td><td>7 fases; 23 hallazgos (2 críticos, 4 altos, 10 medios, 7 bajos)</td></tr>
+<tr><td><b>Ola 2 (Render, 25/11)</b></td><td>Decisión humana, PDF, tabla accesible y etiquetas</td></tr>
+<tr><td><b>Rendimiento</b></td><td>Mediana 97 ms (1 usuario), 1,14 s (8); en frío 12,6–69,5 s</td></tr>
+<tr><td><b>Pendiente</b></td><td>RLS, sesión real, acta de usuarios; SQLite efímero</td></tr>
+</table>
+</div>
+</div>
+</section>
+
+<div class="fila f3">
+<section>
+<div class="barra"><i>4</i><h2>Discusión</h2></div>
+<h3>a) Comparación con antecedentes, por PMV</h3>
+<table>
+<tr><th style="width:265px">PMV · antecedente</th><th style="width:370px">Similitud</th><th>Diferencia</th></tr>
+<tr><td><b>PMV1</b> · Khan et al. [2]</td><td>Series de telemetría agregadas a 5 min</td><td>Ellos: trazas reales Bitbrains. Green AI: telemetría simulada de 50 nodos</td></tr>
+<tr><td><b>PMV2</b> · Khan et al. [2]</td><td>El ML supera a las referencias simples comparadas</td><td>Menor RMSE con GRU; aquí Random Forest. Su +87,48 % es de agrupamiento, no de predicción</td></tr>
+<tr><td><b>PMV2</b> · Ji et al. [4]</td><td>Separa monitoreo, predicción y decisión</td><td>MM-GRU con migración de tareas y refrigeración; Green AI solo recomienda</td></tr>
+<tr><td><b>PMV3</b> · Sharma y Garg [5]</td><td>Evalúa el efecto de predecir sobre los recursos</td><td>Reportan −45 % a −71 % de energía en CloudSim; aquí &lt; 0,2 % modelado: sin ahorro</td></tr>
+<tr><td><b>PMV1–3</b> · Verdecchia et al. [6]</td><td>Cuidar el costo de la propia IA (<i>Green-in-AI</i>)</td><td>Es una revisión sistemática; Green AI mide imagen y memoria, no energía física</td></tr>
+</table>
+<div class="fig">Las magnitudes <b>no son comparables directamente</b>: difieren datos y entornos.</div>
+<div class="bloque">
+<h3>b) Cómo continuar el proyecto</h3>
+<ul style="display:grid;grid-template-columns:1fr 1fr;column-gap:34px">
+<li><b>1. Seguridad:</b> RLS y sesión real.</li>
+<li><b>2. Usuarios:</b> pruebas con usuarios y acta.</li>
+<li><b>3. Datos reales:</b> Bitbrains o telemetría.</li>
+<li><b>4. Energía:</b> medir con SNMP/IPMI.</li>
+</ul>
+<div class="fig" style="margin-top:2px"><b>Ideas fuerza:</b> la persona decide · origen de datos declarado · medir antes de prometer.</div>
+</div>
+<div style="margin-top:4px">
+<h3>c) Green AI en funcionamiento: un resultado por PMV</h3>
+<div style="display:flex;gap:16px;align-items:flex-start">
+<figure style="margin:0;flex:none"><img src="img/pmv1-centro-operacion.png" alt="Captura real del centro de operación de Green AI con métricas de CPU de 50 servidores simulados" style="height:212px;width:auto;border-radius:10px;border:3px solid var(--azul)"></figure>
+<figure style="margin:0;flex:none"><img src="img/pmv2-prediccion-cpu.png" alt="Captura real de la predicción de CPU a 15 minutos con Random Forest" style="height:212px;width:auto;border-radius:10px;border:3px solid var(--azul)"></figure>
+<figure style="margin:0;flex:none"><img src="img/pmv3-recomendacion.png" alt="Captura real de la recomendación con restricciones para revisión humana" style="height:212px;width:auto;border-radius:10px;border:3px solid var(--azul)"></figure>
+</div>
+<div class="fig">Fig. 6. Capturas reales del sistema desplegado, con datos simulados: <b>PMV1</b> telemetría de 50 servidores · <b>PMV2</b> CPU estimada a 15 min · <b>PMV3</b> recomendación bajo decisión humana.</div>
+</div>
+</section>
+
+<div style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0">
+<section>
+<div class="barra"><i>5</i><h2>Conclusión</h2></div>
+<p style="font-size:30px;line-height:1.27">Green AI logró un <b>prototipo funcional que predice la CPU a 15 minutos</b> y recomienda bajo decisión humana. Con datos simulados, Random Forest alcanzó un <b>MAE de 3,22 p.p.</b> en validación (3,85 en prueba), <b>30 % menos error</b> que la persistencia, y con 10 % de margen redujo el riesgo de exceder la capacidad reservada de <b>15,9 % a 9,5 %</b>. <b>No demostró ahorro de energía</b> ni validez en datos reales.</p>
+</section>
+<section>
+<div class="barra"><i>6</i><h2>Referencias</h2></div>
+<div class="refs">
+<ol>
+<li>[1] INTERNATIONAL ENERGY AGENCY (IEA). <i>Energy and AI</i> [en línea]. París: IEA, 2025 [consulta: 25 octubre 2026]. Disponible en: https://www.iea.org/reports/energy-and-ai</li>
+<li>[2] KHAN, T. <i>et al.</i> Workload forecasting and energy state estimation in cloud data centres: ML-centric approach. <i>Future Generation Computer Systems</i>. 2022, vol. 128, pp. 320–332. DOI: 10.1016/j.future.2021.10.019.</li>
+<li>[3] ARIAS CHÁVEZ, Dennis. <i>Manual para citar y referenciar fuentes en textos de ingeniería según la norma ISO 690-2</i>. 1.a ed. Huancayo: Universidad Continental, Fondo Editorial, 2019. 83 p. ISBN 978-612-4443-04-6.</li>
+<li>[4] JI, K. <i>et al.</i> A joint energy efficiency optimization scheme in data centers. <i>Sustainable Computing: Informatics and Systems</i>. 2021, vol. 32, art. 100596. DOI: 10.1016/j.suscom.2021.100596.</li>
+<li>[5] SHARMA, M. y GARG, R. AGEN: ANN based energy-efficient scheduler for cloud data centers. <i>Sustainable Computing: Informatics and Systems</i>. 2020, vol. 26, art. 100373. DOI: 10.1016/j.suscom.2020.100373.</li>
+<li>[6] VERDECCHIA, R., SALLOU, J. y CRUZ, L. A systematic review of Green AI. <i>WIREs Data Mining and Knowledge Discovery</i>. 2023, vol. 13, art. e1507. DOI: 10.1002/widm.1507.</li>
+</ol>
+<div class="qr"><img src="img/qr-video.svg" alt="Código QR al video demostrativo"><div>Video demostrativo<span>Escanee el código QR</span></div></div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</body></html>
