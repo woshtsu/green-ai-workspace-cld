@@ -494,3 +494,15 @@ Guion del video adaptado a grabación por partes (2026-11-08): sección 0.5 (qui
 - Discusión c): la flecha «Ruta de continuidad» se sustituyó por 3 capturas reales recortadas (no wireframes): PMV1 `captura-S40-f01-metricas` (centro de operación, 50 servidores), PMV2 `captura-S48b-u08-paso2-prediccion` (CPU a 15 min, Random Forest), PMV3 `captura-S48c-u08-paso3-recomendacion` (recomendación bajo decisión humana) → `entregables/semana15/poster/img/pmv{1,2,3}-*.png`. El orden de continuidad (1–4) pasó a b), en dos columnas.
 - Exportado con `render_poster.sh`: PDF de 1 página y PNG 2384x3370. El primer intento se desbordaba (capturas y referencia [6] cortadas); se corrigió compactando b) y llevando las etiquetas de los PMV al pie de la Fig. 6. Revisado el PNG.
 - 30/11: ICACIT reejecutado con el prompt del docente (subagente Sonnet; reporte guardado por Claude porque el subagente no podía escribir): `entregables/semana15/reporte-icacit-2026-11-30.md`. El informe no cambió desde `9e2d172` → dictámenes iguales (6 Parcial, Herramientas Satisfactorio en riesgo). Apuntes del docente: 7 Cumple, 4 Parcial (2, 7, 10, 12), 3 No cumple (5 Gantt/% avance, 6 capturas sin URL, 14 falsos positivos). Plan de acción en §4: acciones 1–8 las puede hacer un agente en el texto; 9–14 requieren al equipo.
+
+## 02/12/2026 — Informe U-IV corregido con el informe de Anemia Junín como modelo
+- Modelo: informe de Procesos de Software (mismo docente), convertido con pandoc en el scratchpad; un subagente Sonnet lo comparó con el nuestro (solo lectura).
+- Cambios en `entregables/semana15/informe-unidad-IV.md` (editado a mano, no con `construir_informe_iv.py`):
+  - Dataset corregido a 864 registros: `sample_dataset.json` tiene 864 registros, 01–03/09/2026 a 5 min, `quality=ok` y `origin=simulated`, 2 con CPU > 80 %. Se reescribió la Tabla 29; se quitaron los inventados 78 059 y 2 581, el 3,2 % de ausentes y las 80 640 muestras (§VIII.1, §VIII.6, §X.1, comparativa).
+  - Nueva subsección «Integración de los servicios Python con Supabase» (§VI.3, Tabla 13.a), escrita a partir del código: adaptador httpx→PostgREST, `historical_sources.py`, JWKS del Gateway y `X-Green-Gateway-Secret`.
+  - Falsos positivos (§V.2): 1/8 = 12,5 %, con evidencia en `docs/TOOLS_EVALUATION.md` ejecución 03. Método para el modelo: umbral del 80 % y matriz de confusión, no concluyente con 2/864.
+  - Tablas ponderadas 8.48 a 8.51 (WhatsApp, Meet, Drive, DevTools+curl) y filas en la Tabla 8.0.
+  - Recomendaciones como §X.3, numeradas por prioridad; Tabla 0 «Control de cambios» con las 15 observaciones y su estado honesto (2 pendientes del equipo, 2 parciales y 1 por confirmar).
+- Exportación: `md_a_docx.py --toc-antes "RESUMEN EJECUTIVO" --indices`. Luego `actualizar_word.ps1` falló con COMException al ejecutarlo vía bash con rutas relativas (el usuario tenía Word abierto con otro documento); con rutas absolutas desde PowerShell funcionó: 182 páginas. Revisadas con pypdfium2 las págs. 13, 57 y 81.
+- El póster NO se modificó; contiene «80 640 muestras» y «nulos 3,2 % → 0,0 %». Queda a decisión del usuario.
+- Guion de exposición por roles, solo local (excluido de git).

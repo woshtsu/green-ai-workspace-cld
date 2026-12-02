@@ -84,6 +84,33 @@ The Green AI project addresses computational workload variability and resource o
 
 ---
 
+## CONTROL DE CAMBIOS RESPECTO DE LA REVISIÓN DE LA SEMANA 15
+
+La tabla resume cómo se atendió cada observación del docente sobre el informe final y dónde verificarla. El detalle de las observaciones de entregas anteriores está en el Anexo C.
+
+Tabla 0. Control de cambios respecto de la revisión de la semana 15
+
+| N.° | Observación del docente | Corrección aplicada | Estado y dónde verificar |
+|:--:|---|---|---|
+| 1 | Referencias solo al final | Las citas en el cuerpo son numéricas [n] y la lista completa está únicamente en «Referencias bibliográficas» | Resuelto (Referencias) |
+| 2 | Todas las herramientas evaluadas con factores ponderados | 51 tablas ponderadas con 7 criterios y pesos fijos; se añadieron las herramientas de apoyo: WhatsApp, Google Meet, Google Drive, DevTools y curl | Resuelto (§V.1, Tablas 8.0 a 8.51) |
+| 3 | Wireframes en el diseño de ingeniería | Wireframes de baja fidelidad de cada pantalla en el flujo de navegación | Resuelto (§VI.1, Figuras 2 a 5 y flujo de navegación) |
+| 4 | Prototipos por PMV después del flujo | Prototipos representativos de PMV1, PMV2 y PMV3 a continuación del flujo de pantallas | Resuelto (§VI.1, «Prototipos representativos por PMV») |
+| 5 | % de avance por PMV y Gantt ejecutado | El Gantt ejecutado y el avance cuantitativo tienen corte al 11/11 y al 29/10; falta actualizarlos con el tablero Trello al cierre | Pendiente del equipo (§VII.5 y §VII.6) |
+| 6 | Capturas con el enlace visible | Las capturas nuevas muestran la URL; las heredadas sin barra de direcciones requieren una nueva captura | Parcial (§VIII.2) |
+| 7 | Cómo se integraron los servicios Python con Supabase | Nueva subsección con los tres caminos (Auth, Data API mediante el puerto `HistoricalLogsSource`, selección por configuración), Tabla 13.a y prueba en Render | Resuelto (§VI.3) |
+| 8 | Diseño del póster según la plantilla del docente | Póster rehecho sobre la plantilla, con 6 secciones y capturas reales de los 3 PMV | Resuelto (Anexo H) |
+| 9 | Discusión respecto a los entregables | Discusión por entregable comprometido de cada PMV: qué se prometió, cómo se probó y qué resultó | Resuelto (§VIII.6) |
+| 10 | 4 conclusiones | Una conclusión por objetivo específico; las recomendaciones pasan a una sección propia | Resuelto (§X.1 y §X.3) |
+| 11 | FURPS+/OWASP: resultados, anexos, hallazgos y corrección | Resultados oficiales, hallazgos y estado de corrección; faltan las capturas de algunas correcciones (p. ej., columna `password`) | Parcial (§VIII.7 y Anexo F) |
+| 12 | Enlace directo a los adaptadores Supabase/SQLite | Enlaces a los archivos y líneas en la rama `main` | Resuelto (Anexo G) |
+| 13 | Repasar las competencias | El informe sigue los atributos ICACIT del sílabo; se espera confirmación del docente sobre las «6 competencias» | Pendiente de confirmación |
+| 14 | Imagen del póster en el informe | Póster insertado como figura | Resuelto (Anexo H, Figura H.1) |
+| 15 | Cómo se miden los falsos positivos | Método explícito: hallazgos contrastados con el código, 7 verdaderos y 1 falso de 8 (12,5 %); para el modelo, umbral de 80 % y matriz de confusión como trabajo futuro | Resuelto (§V.2) |
+| 16 | Dataset del benchmark (revisión ICACIT del 30/11) | Se corrigió a 864 registros simulados de un nodo cada 5 min (01–03/09/2026), verificados contra `sample_dataset.json` | Resuelto (§VIII.1, Tabla 29 y §X.1) |
+
+---
+
 # I. ANÁLISIS DEL PROBLEMA
 
 Las variaciones de carga en los servicios digitales universitarios pueden provocar situaciones de saturación o baja utilización de recursos computacionales. El problema central consiste en cómo identificar y anticipar estos cambios para fundamentar decisiones de asignación de capacidad, evaluando rigurosamente su efecto energético mediante experimentación verificable.
@@ -583,6 +610,10 @@ Tabla 8.0. Resumen de herramientas utilizadas y tabla de evaluación correspondi
 | Antigravity CLI 1.5.2 (`agy`) | Asistentes de inteligencia artificial y apoyo a agentes | encargos delegados y revisiones | 8.45 | 4,30 | Sí |
 | Graphify 0.9.96 | Asistentes de inteligencia artificial y apoyo a agentes | consulta del grafo del código | 8.46 | 4,45 | Sí |
 | Skill Ponytail (copia local) | Asistentes de inteligencia artificial y apoyo a agentes | `.agents/skills` | 8.47 | 4,40 | Sí |
+| WhatsApp (grupo) | Herramientas de apoyo a la colaboración y al diagnóstico | Coordinación diaria asíncrona del Daily Scrum adaptado | 8.48 | 4,10 | Sí |
+| Google Meet | Herramientas de apoyo a la colaboración y al diagnóstico | Sprint Review, retrospectivas y reuniones del equipo | 8.49 | 4,60 | Sí |
+| Google Drive | Herramientas de apoyo a la colaboración y al diagnóstico | Video demostrativo, consulta con el experto y archivos de entrega | 8.50 | 4,60 | Sí |
+| DevTools del navegador + curl | Herramientas de apoyo a la colaboración y al diagnóstico | Diagnóstico de respuestas 401/422 y verificación de rutas de salud en Render | 8.51 | 4,60 | Sí |
 
 #### Lenguajes, frameworks y bibliotecas de servidor
 
@@ -1315,6 +1346,70 @@ Tabla 8.47. Evaluación ponderada de la guía de simplicidad para agentes
 
 **Justificación.** Orienta a los agentes hacia cambios mínimos. Su efecto no se midió. Skill Ponytail obtiene 4,40, frente a 4,05 de Reglas propias en AGENTS.md, la siguiente alternativa. Al menos una alternativa la supera en: usabilidad.
 
+#### Herramientas de apoyo a la colaboración y al diagnóstico
+
+Estas herramientas no forman parte del producto, pero se usaron en la gestión y en la verificación del proyecto; se evalúan con el mismo método y los mismos pesos.
+
+Tabla 8.48. Evaluación ponderada de la mensajería del equipo
+
+| Criterio de evaluación | Peso | WhatsApp (grupo) | Telegram | Slack (plan gratuito) |
+|---|---|---|---|---|
+| Adecuación técnica | 25 % | 4 | 4 | 3 |
+| Funcionalidad | 20 % | 4 | 4 | 5 |
+| Integración | 15 % | 4 | 3 | 4 |
+| Costo monetario | 10 % | 5 | 5 | 4 |
+| Seguridad | 10 % | 4 | 4 | 4 |
+| Escalabilidad | 10 % | 3 | 4 | 4 |
+| Usabilidad | 10 % | 5 | 4 | 3 |
+| **Puntaje ponderado (sobre 5,00)** | **100 %** | **4,10** | **3,95** | **3,85** |
+
+**Justificación.** Todos los integrantes ya lo usaban, lo que eliminó el costo de adopción. Slack integra mejor con GitHub, pero añadía una herramienta más para un equipo de cuatro personas. WhatsApp (grupo) obtiene 4,10, frente a 3,95 de la siguiente alternativa. Uso en el proyecto: coordinación diaria asíncrona del Daily Scrum adaptado (Tabla 22).
+
+Tabla 8.49. Evaluación ponderada de las reuniones virtuales
+
+| Criterio de evaluación | Peso | Google Meet | Zoom (plan gratuito) | Microsoft Teams |
+|---|---|---|---|---|
+| Adecuación técnica | 25 % | 5 | 5 | 5 |
+| Funcionalidad | 20 % | 4 | 4 | 4 |
+| Integración | 15 % | 5 | 4 | 4 |
+| Costo monetario | 10 % | 5 | 4 | 5 |
+| Seguridad | 10 % | 4 | 4 | 5 |
+| Escalabilidad | 10 % | 4 | 4 | 5 |
+| Usabilidad | 10 % | 5 | 4 | 3 |
+| **Puntaje ponderado (sobre 5,00)** | **100 %** | **4,60** | **4,25** | **4,45** |
+
+**Justificación.** Se accede con las mismas cuentas Google que el equipo ya usaba para Drive, sin instalar software adicional. Teams lo supera en seguridad y escalabilidad, pero es menos usable fuera del entorno institucional. Google Meet obtiene 4,60, frente a 4,45 de la siguiente alternativa. Uso en el proyecto: Sprint Review, retrospectivas y reuniones del equipo (Tabla 22); Zoom se usó solo porque lo impuso el organizador del congreso (Anexo E).
+
+Tabla 8.50. Evaluación ponderada del almacenamiento compartido de archivos
+
+| Criterio de evaluación | Peso | Google Drive | Microsoft OneDrive | Dropbox (plan gratuito) |
+|---|---|---|---|---|
+| Adecuación técnica | 25 % | 5 | 5 | 4 |
+| Funcionalidad | 20 % | 4 | 4 | 3 |
+| Integración | 15 % | 5 | 4 | 3 |
+| Costo monetario | 10 % | 5 | 5 | 4 |
+| Seguridad | 10 % | 4 | 5 | 4 |
+| Escalabilidad | 10 % | 4 | 4 | 3 |
+| Usabilidad | 10 % | 5 | 4 | 4 |
+| **Puntaje ponderado (sobre 5,00)** | **100 %** | **4,60** | **4,45** | **3,55** |
+
+**Justificación.** Permite compartir por enlace el video y los entregables con el docente; OneDrive lo iguala o supera en seguridad. Google Drive obtiene 4,60, frente a 4,45 de la siguiente alternativa. Uso en el proyecto: video demostrativo, consulta con el experto y archivos de entrega (Anexo A).
+
+Tabla 8.51. Evaluación ponderada de la inspección de peticiones HTTP
+
+| Criterio de evaluación | Peso | DevTools del navegador + curl | Postman | HTTPie |
+|---|---|---|---|---|
+| Adecuación técnica | 25 % | 5 | 4 | 4 |
+| Funcionalidad | 20 % | 4 | 5 | 4 |
+| Integración | 15 % | 5 | 4 | 4 |
+| Costo monetario | 10 % | 5 | 4 | 5 |
+| Seguridad | 10 % | 5 | 4 | 5 |
+| Escalabilidad | 10 % | 4 | 4 | 4 |
+| Usabilidad | 10 % | 4 | 5 | 4 |
+| **Puntaje ponderado (sobre 5,00)** | **100 %** | **4,60** | **4,30** | **4,20** |
+
+**Justificación.** Vienen con el navegador y el sistema operativo, y la salida de curl queda como evidencia reproducible en consola. Postman es más cómodo para colecciones, pero exige cuenta y sincroniza datos en la nube. DevTools del navegador + curl obtiene 4,60, frente a 4,30 de la siguiente alternativa. Uso en el proyecto: diagnóstico de respuestas 401/422 y verificación de rutas de salud en Render (Figura VIII.25 y capturas de consola de la sección VIII.2).
+
 ## 2. Reconocimiento de limitaciones y evaluación de asistentes de IA
 
 En estricto cumplimiento del atributo de competencia sobre reconocimiento de limitaciones tecnológicas y conforme a la evaluación documentada en `docs/TOOLS_EVALUATION.md`, se sistematizan las restricciones críticas de las herramientas utilizadas:
@@ -1329,6 +1424,17 @@ En estricto cumplimiento del atributo de competencia sobre reconocimiento de lim
 *Figura 1.c. Memoria en reposo de cada contenedor medida con `docker stats` (stack local, 15/11/2026).*
 3. **Uso de asistentes de inteligencia artificial en el desarrollo:** Se incorporó Claude Code y Antigravity CLI (con modelo Gemini Flash y Claude Sonnet) para acelerar la navegación de código e indexación de relaciones mediante Graphify. Sin embargo, su operación experimental evidenció limitaciones determinantes:
    - En auditorías automáticas de seguridad sobre el Gateway Go, 1 de cada 8 hallazgos emitidos por el agente resultó ser un falso positivo (análisis de cabeceras de proxy).
+   - **Cómo se midió ese falso positivo.** La medición proviene de la ejecución 03 registrada en `docs/TOOLS_EVALUATION.md`: una revisión de seguridad de solo lectura de `software/gateway-go` hecha por Antigravity CLI (384 s, estado `SUCCESS`, sin acciones denegadas).
+     - **Procedimiento:** el agente emitió 8 hallazgos, cada uno con archivo y línea. Cada hallazgo se contrastó contra el código fuente y, cuando era posible, se reprodujo con una prueba automatizada.
+     - **Clasificación:** cada hallazgo se clasificó como **verdadero positivo** si el defecto existía y se reproducía, o como **falso positivo** si el código ya lo impedía.
+     - **Resultado:** 7 verdaderos positivos (3 sobre la recarga de claves JWKS; el más grave, un reintento por petición tras un fallo), todos corregidos con su prueba, y 1 falso positivo, la supuesta suplantación mediante la cabecera `X-Forwarded-For`.
+     - **Tasa:** falsos positivos / hallazgos emitidos = 1/8 = 12,5 %.
+     - **Limitaciones:** es una sola ejecución con 8 hallazgos, así que la cifra describe ese caso y no es una tasa general del agente. Los falsos negativos (defectos que el agente no detectó) no se pueden medir sin una auditoría independiente completa.
+   - **Falsos positivos del modelo predictivo.** No aplican de forma directa, porque el modelo es de regresión (predice el % de CPU) y se evalúa con MAE, RMSE y sMAPE. Si se quisiera medirlos, el método previsto es este:
+     - Definir como «alerta» una CPU predicha mayor que 80 % (el umbral de SLA).
+     - Comparar cada alerta con la CPU real observada 15 minutos después y construir la matriz de confusión.
+     - Calcular la tasa de falsos positivos, la precisión y el *recall* sobre el conjunto de prueba.
+     - Con el dataset actual el cálculo no sería concluyente: solo 2 de los 864 registros superan el 80 %. Queda como trabajo futuro con datos reales. Mientras tanto, el riesgo de una falsa alarma se contiene con el modo Recommendation-Only: ninguna recomendación se ejecuta sin la aprobación de una persona (HU-07).
    - En ejecuciones desatendidas (*headless*), la herramienta puede registrar códigos de salida 0 con estado `SUCCESS` devolviendo respuestas vacías o interrupciones por tiempo límite.
    - Debido a ello, **todo código, refactorización y texto propuesto por los agentes de IA fue verificado, probado e integrado manualmente por los integrantes del equipo**, manteniendo prohibidos los comandos destructivos o accesos a red no autorizados.
 
@@ -1801,6 +1907,26 @@ La solución se organiza en servicios independientes que aplican arquitectura he
 ![Vista de componentes actualizada](../informe-corregido/evidencias/componentes-green-ai.png)
 
 *Figura 15. Vista de componentes actualizada: arquitectura hexagonal por microservicio, comunicación REST por el API Gateway y sin RabbitMQ (fuente: herramientas_IA/diagramas/componentes-green-ai.puml).*
+
+### Integración de los servicios Python con Supabase
+
+Supabase cumple dos funciones distintas en Green AI (Figura 15: bloque «Supabase» y flechas «JWKS» y «PostgREST / SQLite»), y cada una llega a los servicios por un camino diferente. Ningún servicio Python usa la librería cliente de Supabase ni una conexión directa a PostgreSQL: los dos caminos son HTTP sobre contratos explícitos.
+
+1. **Identidad (Supabase Auth).** El frontend inicia sesión con `supabase.auth.signInWithPassword` usando la URL del proyecto y la clave publicable (`config.local.js`, nunca la clave de servicio) y obtiene un JWT. El API Gateway valida ese JWT contra el emisor y el conjunto de claves públicas de Supabase (`GATEWAY_AUTH_ISSUER_URI`, `GATEWAY_AUTH_JWK_SET_URI`, audiencia `authenticated`). Solo entonces reenvía la petición a los servicios internos. Para las decisiones HU-07, el Gateway agrega la identidad del usuario en cabeceras y el secreto compartido `X-Green-Gateway-Secret`; sin ese secreto, Prediction responde 401 «Petición no originada en el Gateway» (Figura VIII.46).
+2. **Datos históricos (Supabase Data API).** El servicio Data Processing (FastAPI) define el puerto de dominio `HistoricalLogsSource`. Su adaptador `SupabaseHistoricalLogsAdapter` consulta con `httpx` el endpoint PostgREST `GET {SUPABASE_URL}/rest/v1/logs`, con filtros por `hardware_id` y rango de `timestamp`, orden estable y paginación por cursor de 500 filas como máximo. Envía `apikey` y `Authorization: Bearer {SUPABASE_READ_TOKEN}` y traduce los errores HTTP (401/403, 504, 4xx) a errores del dominio. El caso de uso `read_historical_logs` no conoce Supabase: recibe el puerto.
+3. **Selección por configuración.** `infrastructure/historical_sources.py` elige el adaptador según `HISTORICAL_SOURCE` (`none`, `supabase` o `sqlite`), validado junto con `SUPABASE_ENABLED`. SQLite solo se admite con `APP_ENV=development` o `test`, porque no replica Auth, RLS ni procedimientos de Supabase. Los secretos se cargan solo desde variables de entorno; el repositorio versiona únicamente `.env.example` vacío.
+
+Tabla 13.a. Puntos de integración entre los servicios y Supabase
+
+| Componente | Uso de Supabase | Mecanismo | Configuración |
+|---|---|---|---|
+| Frontend | Autenticación de usuarios | `@supabase/supabase-js` con clave publicable | `supabaseUrl`, `supabasePublishableKey` |
+| API Gateway (Java/Go) | Validación del JWT emitido por Supabase Auth | Verificación JWKS, emisor y audiencia | `GATEWAY_AUTH_ISSUER_URI`, `GATEWAY_AUTH_JWK_SET_URI` |
+| Data Processing (Python) | Lectura de la tabla `logs` (solo `SELECT`) | Adaptador `SupabaseHistoricalLogsAdapter`: `httpx` → PostgREST | `HISTORICAL_SOURCE=supabase`, `SUPABASE_URL`, `SUPABASE_API_KEY`, `SUPABASE_READ_TOKEN` |
+| Data Processing (Python, desarrollo) | Sustituto local de la fuente | Adaptador `SqliteHistoricalLogsAdapter` sobre el mismo puerto | `HISTORICAL_SOURCE=sqlite`, `SQLITE_PATH`, `APP_ENV=development` |
+| Prediction (Python) | No accede a Supabase; confía en la identidad que reenvía el Gateway | Cabeceras de identidad + `X-Green-Gateway-Secret` | Secreto compartido por variable de entorno |
+
+En el entorno de pruebas en Render, Data Processing se configuró con `HISTORICAL_SOURCE=supabase`, y la consulta `/api/v1/reports/historical-summary` del nodo HW045 (10–11/07) respondió 200 con `source=supabase` y 40 registros. Limitación reconocida: la lectura funciona porque la política RLS de `logs` es permisiva; al endurecerla, `SUPABASE_READ_TOKEN` deberá ser un JWT de lectura dedicado con permiso mínimo de `SELECT`. Los enlaces directos a ambos adaptadores están en el Anexo G.
 
 ### Vista de despliegue y topología física
 
@@ -2290,7 +2416,7 @@ Las métricas de error se expresan en puntos porcentuales (pp) de utilización d
 
 #### VIII.1.3. Protocolo experimental y resultados de alternativas
 
-El protocolo experimental empleó el conjunto de datos sintético `dataset-sim-001` (80 640 muestras brutas a cadencia de 15 segundos, remuestreadas a intervalos regulares de 5 minutos, almacenado en `software/prediction/data/raw/sample_dataset.json` con su suma de verificación SHA-256 registrada en el manifiesto de reproducibilidad).
+El protocolo experimental empleó el conjunto de datos sintético `dataset-sim-001` (864 registros simulados de un único nodo, `cluster-01/node-01`, a intervalos regulares de 5 minutos entre el 01/09/2026 00:00 y el 03/09/2026 23:55 UTC, almacenado en `software/prediction/data/raw/sample_dataset.json`; el propio archivo declara «origin=simulated. Not real observations»).
 
 El vector de características para la inferencia incluyó: utilización actual de CPU ($t$), retardos temporales ($t-1$, $t-2$, $t-3$), estadísticos móviles sobre ventana deslizante (media, desviación estándar, mínimo y máximo), y componentes cíclicas temporales (hora, minuto y día codificados mediante funciones seno y coseno). Se aplicó una división cronológica estricta sin barajado (*no shuffle*): 70 % para entrenamiento, 15 % para validación ($n = 125$ muestras) y 15 % para prueba ($n = 129$ muestras). La ausencia de fuga de información hacia el futuro (*anti-leakage*) se validó mediante pruebas automatizadas unitarias (`tests/unit/test_anti_leakage.py`) con semilla determinista 42.
 
@@ -2486,24 +2612,24 @@ La Figura VIII.10 documenta la recepción de flujos con una tasa de muestreo agr
 
 ##### d) Persistencia relacional y limpieza ETL de datos
 
-La recolección de métricas a intervalos de 15 segundos durante una ventana de observación de 14 días genera teóricamente la siguiente estructura volumétrica:
+Prometheus recolecta la telemetría operativa en línea (cada 15 s en la configuración desplegada). El benchmark de Machine Learning, en cambio, no usa esa serie, sino el conjunto versionado `dataset-sim-001`, cuya estructura se resume a continuación:
 
 ![](../informe-corregido/evidencias/p062-img030.png)
 
 Figura VIII.11. Formulación matemática de la matriz temporal volumétrica requerida para la inferencia.
 
-Debido a discontinuidades transitorias en la recolección (*scraping drops*), la extracción en bruto registró un 3,2 % de registros ausentes:
+La calidad del conjunto se verificó directamente sobre el archivo versionado:
 
 Tabla 29. Calidad de la ingesta de telemetría y tratamiento aplicado
 
 | Métrica de ingesta | Conteo absoluto | Porcentaje | Estado de calidad y tratamiento |
 |---|---|---|---|
-| Registros teóricos esperados (14 días a 15 s) | 80 640 | 100,0 % | Matriz regular completa requerida por la ventana de retardos. |
-| Registros recibidos en bruto (*raw data*) | 78 059 | 96,8 % | Telemetría observada con marcas de tiempo TIMESTAMPTZ. |
-| Registros faltantes / brechas temporales (*gaps*) | 2 581 | 3,2 % | Brechas inferiores a 1 minuto (de 1 a 4 muestras consecutivas). |
-| Registros resultantes post-interpolación lineal | 80 640 | 100,0 % | 0,0 % de nulos tras interpolación lineal en ventanas cortas e imputación mediana. |
+| Registros esperados (3 días a 5 min) | 864 | 100,0 % | Serie regular requerida por la ventana de retardos. |
+| Registros presentes en `sample_dataset.json` | 864 | 100,0 % | `dataStatus: complete`; marcas de tiempo ISO 8601 en UTC. |
+| Registros con `quality = ok` | 864 | 100,0 % | Sin brechas temporales ni valores nulos; no fue necesaria interpolación. |
+| Registros con `origin = simulated` | 864 | 100,0 % | Datos sintéticos para validación técnica, no observaciones reales. |
 
-Se aclara que los 80 640 registros representan la serie temporal de un servidor de referencia utilizada para el benchmark de Machine Learning, y no la suma de todas las métricas de los 50 servidores simulados.
+Se aclara que los 864 registros representan la serie temporal de un único nodo de referencia utilizada para el benchmark de Machine Learning, y no la suma de las métricas de los 50 servidores simulados; por su tamaño, los resultados son una validación técnica y no una evaluación con carga real.
 
 Para generar los datos de prueba del entorno de persistencia y poblar las tablas iniciales de la base de datos relacional PostgreSQL / Supabase, se utilizó el siguiente script de desarrollo:
 
@@ -2987,7 +3113,7 @@ Tabla 34. Comparación del prototipo Green AI con los antecedentes (discusión)
 
 | Dimensión / Criterio | Prototipo Green AI | Antecedente 1: Khan et al. (2022) [1] | Antecedente 2: Ji et al. (2021) [2] | Antecedente 3: Sharma y Garg (2020) [3] | Análisis crítico y lectura honesta |
 |---|---|---|---|---|---|
-| **Datos y entorno evaluado** | Telemetría sintética (`dataset-sim-001`), cadencia base 15 s remuestreada a 5 min (80 640 muestras brutas). | Trazas reales de producción de centros de datos Bitbrains (fastStorage: 1 250 VM, 30 días; Rnd: 500 VM, 90 días, a 5 min). | Trazas de centros de datos heterogéneos reales con variables combinadas de servidores y refrigeración. | Simulación sintética mediante CloudSim (~18 millones de instancias generadas mediante algoritmos genéticos). | Green AI coincide en la cadencia de agregación (5 min) con [1], pero adolece de validación en trazas reales de producción. Los estudios [1] y [2] evalúan distribuciones de carga realistas con perturbaciones estocásticas complejas. |
+| **Datos y entorno evaluado** | Telemetría sintética (`dataset-sim-001`), cadencia de 5 min, un nodo y 3 días (864 registros). | Trazas reales de producción de centros de datos Bitbrains (fastStorage: 1 250 VM, 30 días; Rnd: 500 VM, 90 días, a 5 min). | Trazas de centros de datos heterogéneos reales con variables combinadas de servidores y refrigeración. | Simulación sintética mediante CloudSim (~18 millones de instancias generadas mediante algoritmos genéticos). | Green AI coincide en la cadencia de agregación (5 min) con [1], pero adolece de validación en trazas reales de producción. Los estudios [1] y [2] evalúan distribuciones de carga realistas con perturbaciones estocásticas complejas. |
 | **Arquitectura de Machine Learning** | Ensamble de árboles Random Forest Regressor con retardos temporales ($t-1 \dots t-15$) y codificación cíclica. | Redes neuronales recurrentes GRU y clustering TSSAP para estimación de estados energéticos (E-states). | Red neuronal profunda multivariable y multipaso MM-GRU coordinada con scheduling de tareas. | Red neuronal artificial (ANN) de dos niveles denominada AGEN (Artificial Genetic Energy-aware Network). | Green AI prioriza modelos de bajo costo computacional (*Green-in-AI* [6], [7]), evitando el overhead de entrenamiento e inferencia de arquitecturas recurrentes profundas (GRU/BiLSTM) en hardware restringido. |
 | **Desempeño predictivo obtenido** | MAE de 3,22 pp en validación y 3,85 pp en test a 15 min (−30,15 % vs persistencia). En picos, MAE sube a 6,12–8,45 pp. | GRU logró el menor RMSE frente a modelos lineales. El 87,48 % citado en la literatura corresponde a la mejora de clustering TSSAP sobre AP (§8.2 de [1]). | MM-GRU demostró capturar interacciones no lineales multivariables superando a baselines ARIMA y lineales. | Reducción de error cuadrático medio frente a heurísticas tradicionales de umbral estático. | Coincidencia en la tendencia general: el aprendizaje supervisado supera a las referencias heurísticas. No obstante, las magnitudes numéricas no son directamente comparables debido a diferencias en los datos y a que las métricas de [1] se evalúan en escalas multivariables normalizadas. |
 | **Impacto energético evaluado** | Estimación matemática mediante modelo proxy lineal $P(u)$. En el experimento comparativo la diferencia de energía modelada fue de −0,17 %, −0,16 % y −0,13 % con márgenes del 10 %, 20 % y 30 % (sin ahorro demostrado). | La predicción de carga permite identificar ventanas para transición entre estados energéticos (E-states) y consolidación. | Optimización conjunta de servidores IT y sistemas de refrigeración (cooling), mejorando el factor PUE. | Reportan reducciones modeladas de consumo de −45 % bajo carga pesada y −71 % bajo carga ligera en simulación CloudSim. | Los ahorros energéticos elevados reportados en la literatura ([3] con hasta −71 %) provienen de simulaciones teóricas que asumen apagados instantáneos de servidores sin latencias de reactivación. La revisión sistemática [6] documenta que los ahorros reportados varían entre 13 % y 115 % por disparidades metodológicas. Green AI no reclama ahorro energético hasta contar con medición física. |
@@ -3009,7 +3135,7 @@ Esta sección contrasta lo comprometido en cada PMV (§VII.5 y Tabla 24) con la 
 
 **Comprometido.** El PMV1 debía entregar un simulador de telemetría, recolección cada 15 segundos con Prometheus, el servicio Monitoring, el API Gateway, un frontend estático, el pipeline de limpieza, la persistencia relacional, el acceso autenticado y un modelo de referencia, correspondientes principalmente a HU-01, HU-02 y HU-15.
 
-**Cómo se probó y qué resultó.** Se usaron pruebas automatizadas y de contrato, el estado de los objetivos de Prometheus, la visualización en Grafana y el *smoke test* de extremo a extremo. El 15/11/2026 aprobaron 112 pruebas de Monitoring, 12 del Gateway Java, 32 del Gateway Go, 121 de Data Processing (8 omitidas) y 10 del Simulator; el *smoke test* del 06/11/2026 superó 14 de 14 comprobaciones. Los objetivos figuraron en estado UP (Figura VIII.8) y la serie de referencia, con 3,2 % de registros ausentes, quedó sin nulos tras el tratamiento (Tabla 29). El modelo de persistencia fijó la referencia de MAE 4,61 pp.
+**Cómo se probó y qué resultó.** Se usaron pruebas automatizadas y de contrato, el estado de los objetivos de Prometheus, la visualización en Grafana y el *smoke test* de extremo a extremo. El 15/11/2026 aprobaron 112 pruebas de Monitoring, 12 del Gateway Java, 32 del Gateway Go, 121 de Data Processing (8 omitidas) y 10 del Simulator; el *smoke test* del 06/11/2026 superó 14 de 14 comprobaciones. Los objetivos figuraron en estado UP (Figura VIII.8) y la serie de referencia de 864 registros simulados estuvo completa, sin brechas ni nulos (Tabla 29). El modelo de persistencia fijó la referencia de MAE 4,61 pp.
 
 **Discusión.** El resultado demuestra que la cadena de observabilidad funciona de forma reproducible y que el cambio entre SQLite y Supabase se resuelve con adaptadores del mismo puerto. No demuestra comportamiento con servidores físicos ni continuidad prolongada, porque los objetivos en UP son un estado instantáneo y la telemetría es sintética. Las suites actuales incluyen cambios posteriores al cierre del PMV1, así que verifican el estado vigente y no reconstruyen el de esa fecha.
 
@@ -3102,7 +3228,7 @@ La optimización energética de sistemas de software debe considerar el consumo 
 ### X.1. Conclusiones por objetivo específico
 
 #### Conclusión del objetivo específico 1 — Observabilidad y viabilidad técnica (PMV1)
-Se integraron Simulator, Prometheus, Monitoring y API Gateway para recolectar y consultar cada 15 segundos las métricas de 50 nodos simulados distribuidos en 5 racks, con persistencia relacional en PostgreSQL (Supabase) y un perfil SQLite para desarrollo, contratos OpenAPI y autenticación. La evidencia son las pruebas automatizadas y el *smoke test* de 14 comprobaciones del 06/11/2026. En la serie de referencia, el 3,2 % de registros ausentes se trató con interpolación e imputación. Se concluye que el objetivo se alcanzó en un entorno experimental; no se demostró disponibilidad prolongada ni funcionamiento con telemetría física.
+Se integraron Simulator, Prometheus, Monitoring y API Gateway para recolectar y consultar cada 15 segundos las métricas de 50 nodos simulados distribuidos en 5 racks, con persistencia relacional en PostgreSQL (Supabase) y un perfil SQLite para desarrollo, contratos OpenAPI y autenticación. La evidencia son las pruebas automatizadas y el *smoke test* de 14 comprobaciones del 06/11/2026. La serie de referencia del benchmark (864 registros simulados de un nodo) estuvo completa, sin brechas ni nulos. Se concluye que el objetivo se alcanzó en un entorno experimental; no se demostró disponibilidad prolongada ni funcionamiento con telemetría física.
 
 #### Conclusión del objetivo específico 2 — Predicción y recomendación explicable (PMV2)
 Random Forest obtuvo en validación cronológica (n = 125) un MAE de 3,22 pp y un RMSE de 4,59 pp, con 30,15 % menos error absoluto que la persistencia y 13,90 % menos que la media móvil; en prueba (n = 129) el MAE fue 3,85 pp. El modelo se sirve por API y las recomendaciones mantienen `executionAllowed=false`. Se concluye que se logró un error menor que el de los dos modelos de referencia sobre datos sintéticos de un nodo; el error en picos (6,12 pp en validación y 8,45 pp en prueba) y la falta de datos reales impiden generalizar el resultado. La decisión humana persistente (HU-07) quedó parcial.
@@ -3115,7 +3241,7 @@ Se ejecutaron la ingeniería inversa (23 hallazgos), la evaluación oficial FURP
 
 ---
 
-### X.2. Aportes, limitaciones y trabajo futuro
+### X.2. Aportes y limitaciones
 
 #### Aportes principales
 - Desacoplamiento modular mediante arquitectura hexagonal, permitiendo adaptadores intercambiables de persistencia (SQLite y PostgreSQL) y perimetrales (Java y Go).
@@ -3134,17 +3260,20 @@ Se ejecutaron la ingeniería inversa (23 hallazgos), la evaluación oficial FURP
 - Las decisiones HU-07 se guardan en SQLite efímero en Render y se pierden al reiniciar el servicio.
 - La prueba con usuarios finales y su acta están pendientes de registro por el equipo.
 
-#### Trabajo futuro
-- Validar el pipeline con trazas de centros de datos abiertos (Bitbrains) o mediciones reales del campus universitario.
-- Instrumentar medidores de energía física mediante protocolos SNMP o IPMI para contrastar la precisión del modelo proxy $P(u)$.
-- Automatizar la ingeniería inversa y las auditorías FURPS+/OWASP en el flujo de CI para repetirlas en cada versión.
-- Adjuntar la evidencia de la corrección de la columna `password`, restringir las políticas RLS previendo un rol de solo lectura para los históricos (H-03), implementar el adaptador Supabase de decisiones HU-07, aplicar la migración `001_recommendation_decisions.sql` y validar el dashboard con sesión real (F-03).
-- Realizar la validación con usuarios finales, registrar el acta y volver a medir FURPS+ y OWASP.
-- Volver privados Prediction y Data Processing o exigir el secreto del Gateway en todas sus rutas, e implementar *rate limiting* y auditoría de 401/403 (OW-05, OW-12).
-- Implementar la estimación de huella de carbono CO2e (HU-10) con factores de emisión oficiales verificables (fuera del alcance del periodo lectivo).
-- Implementar el cambio aprobado CHG-001-2026 (HU-17 y HU-18): temperatura exterior satelital, PUE y energía de refrigeración modeladas (§VII.8).
-- Ampliar el experimento comparativo (HU-16) con trazas reales y barridos finos, e incorporar herramientas de análisis estático y carga (SonarQube, JMeter, OWASP ZAP) cuando el calendario lo permita.
-- Explorar algoritmos de calibración y análisis de iso-SLA mediante barridos finos del margen de seguridad.
+### X.3. Recomendaciones
+
+Las recomendaciones se derivan de las limitaciones anteriores y de los hallazgos de la ingeniería inversa, FURPS+ y OWASP; se ordenan por prioridad.
+
+1. Adjuntar la evidencia de la corrección de la columna `password`, restringir las políticas RLS previendo un rol de solo lectura para los históricos (H-03), implementar el adaptador Supabase de decisiones HU-07, aplicar la migración `001_recommendation_decisions.sql` y validar el dashboard con sesión real (F-03).
+2. Volver privados Prediction y Data Processing o exigir el secreto del Gateway en todas sus rutas, e implementar *rate limiting* y auditoría de 401/403 (OW-05, OW-12).
+3. Realizar la validación con usuarios finales, registrar el acta y volver a medir FURPS+ y OWASP.
+4. Validar el pipeline con trazas de centros de datos abiertos (Bitbrains) o mediciones reales del campus universitario.
+5. Implementar el cambio aprobado CHG-001-2026 (HU-17 y HU-18): temperatura exterior satelital, PUE y energía de refrigeración modeladas (§VII.8).
+6. Automatizar la ingeniería inversa y las auditorías FURPS+/OWASP en el flujo de CI para repetirlas en cada versión.
+7. Instrumentar medidores de energía física mediante protocolos SNMP o IPMI para contrastar la precisión del modelo proxy $P(u)$.
+8. Ampliar el experimento comparativo (HU-16) con trazas reales y barridos finos, e incorporar herramientas de análisis estático y carga (SonarQube, JMeter, OWASP ZAP) cuando el calendario lo permita.
+9. Implementar la estimación de huella de carbono CO2e (HU-10) con factores de emisión oficiales verificables (fuera del alcance del periodo lectivo).
+10. Explorar algoritmos de calibración y análisis de iso-SLA mediante barridos finos del margen de seguridad.
 
 ---
 
